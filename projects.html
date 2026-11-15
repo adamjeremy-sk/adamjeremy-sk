@@ -30,33 +30,51 @@
 
     <p>
       Vermilion Editor is a native Linux code editor, written in C++17 directly against the C
-      interfaces of GTK 4 and GtkSourceView 5, for developers who work alongside an AI agent and
-      would rather keep editing, review, compilation and debugging inside one application than
-      spread them across several. The agent operates through the editor's own tools, within
-      permission presets the user configures, and every turn it completes is recorded as a change
-      set that can be compared side by side and reverted one hunk at a time. A local llama.cpp
-      server is supported as a first-class endpoint, commercial providers are accessed with the
-      user's own API keys, and the editor collects no telemetry of any kind.
+      interfaces of GTK 4 and GtkSourceView 5, and it has progressed from a design into a working
+      program. It opens, edits and saves files while detecting and preserving their encodings and
+      line endings, writes each save to a new file that is swapped into place so that a power
+      failure never leaves half a document, saves a 38.9 MB file in about six and a half seconds,
+      and recovers unsaved work, untitled documents included, after a crash. Its manual is compiled
+      into the binary and opens with F1, and its interface deliberately follows a classic
+      Windows 2000 look, with square bevelled controls, no toolbar and a command on a menu for
+      everything. Search and replace with regular expressions is the gate now under construction:
+      the option handling, the replacement rules and a display-independent search session are
+      written and tested, and the Find, Replace and Go to Line windows come next.
     </p>
 
     <p>
-      The project also contains CTXMon, a native C++ reimplementation of my original Python
-      utility for monitoring llama.cpp servers while they are generating. By polling each
-      server's <code>/slots</code> and <code>/props</code> endpoints and parsing its log output,
-      CTXMon reports context utilization, generation and prompt-processing speed, recent requests
-      and GPU memory, and it issues warnings as the context window approaches its limit. It will
-      be available both as a panel inside the editor and as an independent program, and its
-      interface-independent core, which is the current development milestone, is tested against
-      the output of the original Python implementation.
+      The project will ship as three programs built from one source tree: <code>vermilion</code>,
+      a light editor meant to replace gedit; <code>vermilion-ide</code>, which adds a directory
+      sidebar, build and problem panes, a terminal and a debugger; and <code>ctxmon</code>, the
+      model monitor. The built-in AI agent, which is designed but not yet started, is local first.
+      It talks to a llama.cpp server through the OpenAI-compatible API, operates through the
+      editor's own tools under permission presets the user configures, and records each turn as a
+      change set that can be reviewed in a side-by-side diff and reverted. The editor collects no
+      telemetry of any kind.
+    </p>
+
+    <p>
+      The project also contains ctxmon, a native C++ reimplementation of my original Python
+      utility for monitoring llama.cpp servers while they are generating, and its logic is
+      finished. By parsing a server's log output together with its <code>/slots</code>,
+      <code>/props</code> and <code>/v1/models</code> responses, it follows context utilization,
+      generation and prompt-processing speed, recent requests and GPU memory, read through AMD's
+      sysfs interface or <code>nvidia-smi</code>, and it raises warnings when the context window
+      reaches 80 and 95 percent. This core is tested against the output of the Python original and
+      hardened against hostile input with a size cap, a nesting limit and bounded file reads. Its
+      windows, graphs and terminal are a later milestone, after which ctxmon will run both as a
+      tab inside the IDE and as an independent program.
     </p>
 
     <table>
-      <tr><th scope="row">Language</th><td>C++17</td></tr>
-      <tr><th scope="row">Toolkit</th><td>GTK 4, GtkSourceView 5 (plain C APIs)</td></tr>
-      <tr><th scope="row">Build</th><td>CMake</td></tr>
-      <tr><th scope="row">Tests</th><td>GoogleTest via CTest, 77 tests</td></tr>
+      <tr><th scope="row">Language</th><td>C++17, about 10,500 lines excluding tests</td></tr>
+      <tr><th scope="row">Toolkit</th><td>GTK 4, GtkSourceView 5 (plain C APIs); GLib, json-glib, libsoup 3, VTE</td></tr>
+      <tr><th scope="row">Programs</th><td><code>vermilion</code>, <code>vermilion-ide</code>, <code>ctxmon</code></td></tr>
+      <tr><th scope="row">Build</th><td>CMake; GitHub Actions builds and tests every push on Ubuntu 24.04</td></tr>
+      <tr><th scope="row">Tests</th><td>GoogleTest via CTest; 482 at the last completed gate, 573 with search and replace in progress</td></tr>
       <tr><th scope="row">Platform</th><td>Linux (Ubuntu 24.04 reference), Wayland and X11</td></tr>
-      <tr><th scope="row">Version</th><td>Pre-alpha, no releases; milestone M1</td></tr>
+      <tr><th scope="row">Development</th><td>Small audited gates, each with its own tests, written with a local coding agent (Qwen3.8-27B on llama.cpp)</td></tr>
+      <tr><th scope="row">Version</th><td>Pre-alpha, no releases; M0 and M1 done, M2 seven of twelve gates (21% of the roadmap by weight)</td></tr>
       <tr><th scope="row">Licence</th><td>GPL-3.0-or-later</td></tr>
       <tr><th scope="row">Source</th><td><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">github.com/adamjeremy-sk/Vermilion-Editor</a></td></tr>
     </table>
@@ -109,23 +127,6 @@
     <hr>
     <p>&copy; 2026 Adam Jeremy</p>
   </footer>
-<!-- Default Statcounter code for Personal Website
-https://www.adamjeremy-sk.com -->
-<script type="text/javascript">
-var sc_project=13365645; 
-var sc_invisible=1; 
-var sc_security="a5c8e5a6"; 
-</script>
-<script type="text/javascript"
-src="https://www.statcounter.com/counter/counter.js"
-async></script>
-<noscript><div class="statcounter"><a title="Web Analytics"
-href="https://statcounter.com/" target="_blank"><img
-class="statcounter"
-src="https://c.statcounter.com/13365645/0/a5c8e5a6/1/"
-alt="Web Analytics"
-referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
-<!-- End of Statcounter Code -->
-  
+
 </body>
 </html>
