@@ -118,18 +118,18 @@ Zed and Notepatra are two other code editors that pair editing with an AI assist
 | **Written in** | C++17 | Rust | C++ and Rust |
 | **Interface** | GTK 4 | GPUI, its own GPU toolkit | Qt 5 |
 | **Platforms** | Linux | Linux, macOS, Windows | Linux, macOS, Windows |
-| **Licence** | GPL-3.0-or-later | GPL-3.0, AGPL-3.0, Apache-2.0 | GPL-3.0 |
+| **Licence** | GPL-3.0-or-later | GPL-3.0-or-later, some parts Apache-2.0 | GPL-3.0 |
 | **Price** | Free | Free; AI plans from $10 a month | Free |
 | **AI agent** | Planned (0.3.0) | Yes | Yes |
 | **Local models** | Planned (0.3.0), llama.cpp | Yes | Yes, Ollama and llama.cpp |
-| **Outside agents** | Planned (0.3.0), through OpenAI connectors | Yes, through ACP | Yes, through MCP |
+| **Outside agents** | Planned (post 1.0.0), through MCP | Yes, through ACP | Yes, through MCP |
 | **Diff view** | In progress | Yes | Yes |
 | **Git** | Planned (post 1.0.0) | Yes | Yes |
 | **Terminal** | Planned (0.4.0) | Yes | Yes |
 | **Debugger** | Planned (0.5.0) | Yes | — |
 | **Plugins** | Planned (post 1.0.0) | Yes | Yes |
-| **Collaboration** | None | Yes | — |
-| **llama.cpp monitor** | Planned (0.4.0), ctxmon | — | — |
+| **Collaboration** | — | Yes | — |
+| **llama.cpp monitor** | ctxmon: logic built, window planned (0.4.0) | — | — |
 | **Telemetry** | None | On by default, can be turned off | None |
 | **Made by** | One developer | Zed Industries | One developer |
 
