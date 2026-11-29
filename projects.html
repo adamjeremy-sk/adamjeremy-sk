@@ -34,12 +34,22 @@
       program. It opens, edits and saves files while detecting and preserving their encodings and
       line endings, writes each save to a new file that is swapped into place so that a power
       failure never leaves half a document, saves a 38.9 MB file in about six and a half seconds,
-      and recovers unsaved work, untitled documents included, after a crash. Its manual is compiled
-      into the binary and opens with F1, and its interface deliberately follows a classic
-      Windows 2000 look, with square bevelled controls, no toolbar and a command on a menu for
-      everything. Search and replace with regular expressions is the gate now under construction:
-      the option handling, the replacement rules and a display-independent search session are
-      written and tested, and the Find, Replace and Go to Line windows come next.
+      and recovers unsaved work, untitled documents included, after a crash. When a file changes
+      on disk, a tab with no edits reloads by itself, while an edited tab shows a bar offering to
+      reload or keep the user's version, and files named on the command line open in tabs, in a
+      window that is already running if there is one. Find, Replace and Go to Line support regular
+      expressions and match counts, and Replace All is a single undo step that works through a
+      50 MB file with 289,000 matches in about a minute.
+    </p>
+
+    <p>
+      Its interface deliberately follows a classic Windows 2000 look, with square bevelled
+      controls, no toolbar and a command on a menu for everything, in light and dark palettes
+      that the Settings window can switch or set to follow the desktop. The manual is compiled
+      into the binary and opens with F1 in a Help window with a contents tree and full-text
+      search. The next gate, already designed and planned, is a side-by-side diff view that
+      compares a document with its file on disk, opened from the external-change bar, the crash
+      recovery prompt, the File menu or the command line.
     </p>
 
     <p>
@@ -67,14 +77,14 @@
     </p>
 
     <table>
-      <tr><th scope="row">Language</th><td>C++17, about 10,500 lines excluding tests</td></tr>
+      <tr><th scope="row">Language</th><td>C++17, about 24,500 lines excluding tests</td></tr>
       <tr><th scope="row">Toolkit</th><td>GTK 4, GtkSourceView 5 (plain C APIs); GLib, json-glib, libsoup 3, VTE</td></tr>
       <tr><th scope="row">Programs</th><td><code>vermilion</code>, <code>vermilion-ide</code>, <code>ctxmon</code></td></tr>
       <tr><th scope="row">Build</th><td>CMake; GitHub Actions builds and tests every push on Ubuntu 24.04</td></tr>
-      <tr><th scope="row">Tests</th><td>GoogleTest via CTest; 482 at the last completed gate, 573 with search and replace in progress</td></tr>
+      <tr><th scope="row">Tests</th><td>GoogleTest via CTest; 1,517, all passing</td></tr>
       <tr><th scope="row">Platform</th><td>Linux (Ubuntu 24.04 reference), Wayland and X11</td></tr>
       <tr><th scope="row">Development</th><td>Small audited gates, each with its own tests, written with a local coding agent (Qwen3.8-27B on llama.cpp)</td></tr>
-      <tr><th scope="row">Version</th><td>Pre-alpha, no releases; M0 and M1 done, M2 seven of twelve gates (21% of the roadmap by weight)</td></tr>
+      <tr><th scope="row">Version</th><td>Pre-alpha, no releases; M0 and M1 done, M2 twelve of sixteen gates (25% of the roadmap by weight)</td></tr>
       <tr><th scope="row">Licence</th><td>GPL-3.0-or-later</td></tr>
       <tr><th scope="row">Source</th><td><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">github.com/adamjeremy-sk/Vermilion-Editor</a></td></tr>
     </table>

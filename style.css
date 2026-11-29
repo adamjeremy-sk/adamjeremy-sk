@@ -1,5 +1,30 @@
 /* @adamjeremy-sk - shared stylesheet */
 
+/* Fantasque Sans Mono by Jany Belluz, SIL Open Font License 1.1 (fonts/FantasqueSansMono-LICENSE.txt) */
+@font-face {
+  font-family: "Fantasque Sans Mono";
+  src: url("fonts/FantasqueSansMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fantasque Sans Mono";
+  src: url("fonts/FantasqueSansMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fantasque Sans Mono";
+  src: url("fonts/FantasqueSansMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --bg: #D6D2C8;       /* warm grey-beige page */
   --shade: #E8E5DE;    /* lighter inset panels, cells, fields */
@@ -14,8 +39,8 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: "Times New Roman", Times, serif;
-  font-size: 18px;
+  font-family: "Fantasque Sans Mono", monospace;
+  font-size: 20px;
   line-height: 1.5;
   max-width: 680px;
   margin: 0 auto;
@@ -68,8 +93,7 @@ nav strong {
 }
 
 code {
-  font-family: "Courier New", Courier, monospace;
-  font-size: 0.9em;
+  font-family: inherit;
 }
 
 /* Project spec tables */
