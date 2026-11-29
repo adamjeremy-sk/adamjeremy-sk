@@ -119,6 +119,36 @@ th {
   font-weight: bold;
 }
 
+/* Comparison chart */
+.table-scroll {
+  overflow-x: auto;
+  margin: 1em 0 0.5em;
+}
+
+table.compare {
+  font-size: 0.85em;
+  table-layout: fixed;
+  min-width: 560px;
+  margin: 0;
+}
+
+table.compare th,
+table.compare td {
+  width: auto;
+}
+
+table.compare thead th {
+  text-align: left;
+}
+
+table.compare thead th:first-child {
+  width: 22%;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
 /* Contact form */
 form {
   background: var(--shade);

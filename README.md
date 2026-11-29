@@ -108,6 +108,35 @@ The plan has changed shape along the way: Vermilion will ship as a light editor 
 
 ---
 
+## How Vermilion compares
+
+Zed and Notepatra are two other code editors that pair editing with an AI assistant. Vermilion is pre-alpha, so much of its column is still a plan; the version in brackets is the release meant to bring each feature.
+
+| | Vermilion Editor | Zed | Notepatra |
+|---|---|---|---|
+| **Stage** | Pre-alpha, no release yet | Stable, 1.29 | 0.1.135 |
+| **Written in** | C++17 | Rust | C++ and Rust |
+| **Interface** | GTK 4 | GPUI, its own GPU toolkit | Qt 5 |
+| **Platforms** | Linux | Linux, macOS, Windows | Linux, macOS, Windows |
+| **Licence** | GPL-3.0-or-later | GPL-3.0, AGPL-3.0, Apache-2.0 | GPL-3.0 |
+| **Price** | Free | Free; AI plans from $10 a month | Free |
+| **AI agent** | Planned (0.3.0) | Yes | Yes |
+| **Local models** | Planned (0.3.0), llama.cpp | Yes | Yes, Ollama and llama.cpp |
+| **Outside agents** | — | Yes, through ACP | Yes, through MCP |
+| **Diff view** | Next gate | Yes | Yes |
+| **Git** | — | Yes | Yes |
+| **Terminal** | Planned (0.4.0) | Yes | Yes |
+| **Debugger** | Planned (0.5.0) | Yes | — |
+| **Plugins** | — | Yes | Yes |
+| **Collaboration** | — | Yes | — |
+| **llama.cpp monitor** | Planned (0.4.0), ctxmon | — | — |
+| **Telemetry** | None | On by default, can be turned off | None |
+| **Made by** | One developer | Zed Industries | One developer |
+
+— means not offered, or not mentioned in the project's own documentation. Compiled on November 29, 2026 from [zed.dev](https://zed.dev) and [Notepatra's repository](https://github.com/singhpratech/notepatra).
+
+---
+
 ## Limits and open questions
 
 This method is slower per step than letting a single agent run freely, and it relies on one person, one machine and considerable discipline. Whether the overhead pays for itself on a large codebase is exactly what the experiment is meant to establish. I am also curious whether the protocol can eventually be absorbed into the editor itself: Vermilion's own agent is planned to offer `/gate` and `/audit` commands that generate and check prompts in the same format.
