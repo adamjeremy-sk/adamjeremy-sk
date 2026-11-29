@@ -122,7 +122,7 @@ Zed and Notepatra are two other code editors that pair editing with an AI assist
 | **Price** | Free | Free; AI plans from $10 a month | Free |
 | **AI agent** | Planned (0.3.0) | Yes | Yes |
 | **Local models** | Planned (0.3.0), llama.cpp | Yes | Yes, Ollama and llama.cpp |
-| **Outside agents** | Yes, through OpenAI connectors | Yes, through ACP | Yes, through MCP |
+| **Outside agents** | Planned (0.3.0), through OpenAI connectors | Yes, through ACP | Yes, through MCP |
 | **Diff view** | In progress | Yes | Yes |
 | **Git** | Planned (post 1.0.0) | Yes | Yes |
 | **Terminal** | Planned (0.4.0) | Yes | Yes |
