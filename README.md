@@ -8,6 +8,8 @@ The experiment is being conducted through Vermilion Editor, a native Linux text 
 GtkSourceView 5, planned as three programs: a light editor, a full IDE with a built-in agent, and a standalone model
 monitor.
 
+**Website:** [adamjeremy-sk.ca](https://adamjeremy-sk.ca)
+
 ---
 
 ## The idea
@@ -41,15 +43,16 @@ Every non-trivial task proceeds through **gates**, and every gate follows the sa
         │                                                │            │
         │                                     fix loop (same session) │ corrective prompt
         ▼                                                             │
- I commit the gate, commit the updated docs, push  ◄──────────────────┘
+ I commit the step on the gate branch and push  ◄─────────────────────┘
 ```
 
 Several properties of this loop are deliberate:
 
 - **One step per prompt, and every prompt is self-contained.** I open a fresh agent session for each step, which keeps the local model's context small and its behaviour predictable. Prompts are kept short enough to stay well inside what the agent handles reliably (an oversized one once hung it). Each carries its own context, rails, steps and evidence requirements, and begins with a mandatory instruction to read `AGENTS.md` first.
 - **Evidence is produced by the machine, not narrated by the model.** Long outputs (configuration, build, test runs, proofs) are written by the commands themselves into time-stamped files that record the commit they ran against. The Orchestrator reads those files directly and checks their timestamps against the edited sources.
-- **Nothing is carried forward as debt.** A note raised in an audit is fixed before the gate is committed, through short continuation prompts in the same agent session. A remark that depends on code not yet written is attached to the gate that will write it, never left as a loose to-do.
-- **The agent cannot commit, push or discard work.** OpenCode's permission configuration denies every git command that creates, rewrites or throws away history; only I perform those operations, and only at the end of a gate.
+- **Nothing is carried forward as debt.** A note raised in an audit is fixed before the step is committed, usually through a short continuation prompt in the same agent session, and the fix is committed with its step. A remark that depends on code not yet written is attached to the gate that will write it, never left as a loose to-do.
+- **The agent cannot commit, push or discard work.** OpenCode's permission configuration denies every git command that creates, rewrites or throws away history; only I perform those operations, and only after a step has passed its audit.
+- **Every gate has its own branch.** Each audited step is committed and pushed to `gate/<name>`, where CI builds and tests it. When the gate ends, after a sweep of the documentation, I merge the branch into `main`.
 - **The agent must say when the prompt looks wrong.** Every report has a "Prompt doubts" section. Qwen follows the prompt anyway, unless that would break a rule, and the Orchestrator judges the doubt afterwards.
 - **Every milestone ends in a review.** Before the next milestone begins, the Orchestrator and I discuss what was promised against what was delivered, what we learned about the process and the technology, and whether the plan should change.
 
@@ -65,6 +68,7 @@ That makes the audit a proper code review, and the Orchestrator has its own tool
 - **Sanitizers and warnings.** The agent's code is compiled and run under AddressSanitizer and UBSan with strict warnings, with two compilers.
 - **Differential fuzzing.** The Orchestrator keeps a reference implementation and runs large numbers of random inputs through both; any difference in output is a bug in one of them.
 - **Mutation testing.** The Orchestrator breaks the agent's code on purpose in many small ways. Every change that no test notices is a gap in the tests, and the tests are the Orchestrator's work.
+- **Real builds before a prompt goes out.** The Orchestrator builds a copy of the tree in its own workspace, with the same GTK libraries, and runs the tests, including the window tests on a virtual display, before Qwen sees the prompt. At the end of a gate it looks at a screenshot of the real window.
 
 ---
 
@@ -90,6 +94,7 @@ The failures have been more instructive than the successes, and each one has cha
 - **The Orchestrator's tests had holes, and mutation testing found them.** More than once, deliberately broken copies of Qwen's code have survived tests that the Orchestrator wrote, for example a missing check on the longest allowed value, or a deadline that must restart after a failed write. Qwen's code was right in those cases; the tests were not tight enough. A differential fuzz found a real bug in Qwen's code: a header key read in a different order reset a line ending. Both kinds of finding are fixed in the same session before the gate is committed.
 - **The Orchestrator's own tools had bugs too.** A sanitizer caught a signed overflow in the Orchestrator's fuzz driver before it could mislead an audit.
 - **Build flags leaked across targets.** The `-fno-exceptions` flag reached the test executables through a public link dependency, contrary to the specification. A fresh audit of the compile commands caught it, and the next gate fixed it.
+- **A bug passed every test and my own hands-on check.** After the Help window was finished, a screenshot taken for the project's README showed its pages breaking lines in the middle of words, because of a wrap setting left over from an earlier design. Every gate now ends with a screenshot of the real window.
 
 ---
 
@@ -97,7 +102,7 @@ The failures have been more instructive than the successes, and each one has cha
 
 - **M0, the foundation:** a CMake build, an empty GTK 4 window, a small error-handling library, logging that masks secrets before anything is written, RAII helpers for GObject references and signal connections, and the repository checks described above.
 - **M1, the model monitor's core:** my existing Python model monitor ported into the core library, using the original program as an executable specification, then hardened against hostile input (size limits, nesting limits, bounded file reads).
-- **M2, the editor, under way:** the main window with a classic look, fixed-width tabs and a status bar; opening and saving files with encodings and line endings and a byte-exact round trip, including very large files; a user manual inside the program; and crash recovery, which is being built now.
+- **M2, the editor, under way:** the main window with a classic look in light and dark palettes, fixed-width tabs and a status bar; opening and saving files with encodings and line endings and a byte-exact round trip, including very large files; crash recovery; Find, Replace and Go to Line with regular expressions; reloading files that change on disk; opening files from the command line; a Settings window; and the user manual in a Help window with contents and search. A side-by-side diff view is next.
 
 The plan has changed shape along the way: Vermilion will ship as a light editor for everyday notes, a full IDE, and the standalone monitor, all built on one shared code base. The roadmap holds the current numbers and progress.
 
