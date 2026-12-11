@@ -1,0 +1,73 @@
+# Checks the site on every push and pull request, and publishes it to GitHub Pages from main
+# once the checks pass. "Run workflow" on the Actions tab starts it by hand.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check HTML and links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+
+      - name: Validate the HTML
+        run: npx --yes html-validate@11 *.html
+
+      - name: Check the links inside the site
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --include-fragments --no-progress '*.html'
+          fail: true
+
+      - name: Check the links to other sites (a warning only)
+        uses: lycheeverse/lychee-action@v2
+        continue-on-error: true
+        with:
+          args: --no-progress --max-retries 3 --timeout 30 --accept '200..=299,429' '*.html'
+          fail: true
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+
+      - name: Collect the site's files
+        run: |
+          mkdir _site
+          cp -r *.html style.css favicon.svg CNAME fonts images _site/
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

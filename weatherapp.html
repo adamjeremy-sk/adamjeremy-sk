@@ -4,73 +4,110 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WeatherAPP Libre | @adamjeremy-sk</title>
-  <meta name="description" content="WeatherAPP Libre, a weather and natural-light planning app for Android by Adam Jeremy.">
+  <meta name="description" content="WeatherAPP Libre, a weather and natural-light planner for Android, by Adam Jeremy.">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <h1>@adamjeremy-sk</h1>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">@adamjeremy-sk</a>
+      <nav aria-label="Main">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vermilion.html">Vermilion Editor</a></li>
+        <li><a href="weatherapp.html" aria-current="page">WeatherAPP Libre</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/adamjeremy-sk">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <nav>
-    <hr>
-    <p>
-      <a href="index.html">Home</a> |
-      <a href="vermilion.html">Vermilion Editor</a> |
-      <strong>WeatherAPP Libre</strong> |
-      <a href="contact.html">Contact</a> |
-      <a href="https://github.com/adamjeremy-sk">GitHub</a>
-    </p>
-    <hr>
-  </nav>
+  <main id="main" class="wrap">
 
-  <main>
-    <h2>WeatherAPP Libre</h2>
+    <div class="prose">
+      <div class="page-head">
+        <div class="tile tile-large"><img src="images/weatherapp-logo.png" alt="" width="61" height="61"></div>
+        <div>
+          <h1>WeatherAPP Libre</h1>
+          <p class="tagline">Privacy-first, zero-GPS weather and astronomical intelligence for Android</p>
+        </div>
+      </div>
 
-    <p>
-      WeatherAPP Libre is a weather and natural-light planning application for Android, designed
-      for photographers, anglers, hunters and amateur astronomers whose plans depend on more than
-      the daily high and the chance of rain. It requests no location permission, relying instead
-      on cities the user selects manually, and it contains no advertising, user accounts or
-      behavioural analytics. Users can choose among five numerical forecast models and receive
-      current conditions, 36-hour hourly and seven-day forecasts, and additional detail on air
-      quality, ultraviolet exposure and wind.
-    </p>
+      <ul class="pills" aria-label="Status">
+        <li>Public beta on Google Play</li>
+        <li>0.8.2, November 3, 2026</li>
+        <li>Android 13 and later</li>
+      </ul>
 
-    <p>
-      Its astronomical features calculate Golden and Blue Hour, lunar phases and a multi-year
-      lunar calendar, periods of true astronomical darkness, night visibility and solunar
-      activity, using methods adapted from Jean Meeus's <cite>Astronomical Algorithms</cite>.
-      Official alerts from Environment and Climate Change Canada and Europe's MeteoAlarm network
-      are available on an opt-in basis, and home screen widgets refresh from a shared cache
-      instead of polling independently. Additional themes and forecast providers can be installed
-      through declarative extension manifests.
-    </p>
+      <p class="buttons">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.weatherapp.libre">Get it on Google Play</a>
+        <a class="btn" href="https://www.weatherapplibre.ca/">weatherapplibre.ca</a>
+        <a class="btn" href="https://github.com/adamjeremy-sk/WeatherAPP">Source code</a>
+      </p>
 
-    <table>
-      <tr><th scope="row">Language</th><td>Kotlin</td></tr>
-      <tr><th scope="row">Platform</th><td>Android, minSdk 33</td></tr>
-      <tr><th scope="row">Build</th><td>Gradle (Kotlin DSL), R8 on release builds</td></tr>
-      <tr><th scope="row">Tests</th><td>216 automated tests</td></tr>
-      <tr><th scope="row">Data</th><td>Open-Meteo; ECCC CAP-CP and MeteoAlarm alerts</td></tr>
-      <tr><th scope="row">Forecast models</th><td>GEM, GFS, GEFS, ECMWF, CMA-GFS</td></tr>
-      <tr><th scope="row">Version</th><td>0.8.2 (VC30), November 3, 2026; public beta</td></tr>
-      <tr><th scope="row">Licence</th><td>GPL-3.0</td></tr>
-      <tr>
-        <th scope="row">Links</th>
-        <td>
-          <a href="https://www.weatherapplibre.ca">Homepage</a> |
-          <a href="https://play.google.com/store/apps/details?id=com.weatherapp.libre">Google Play</a> |
-          <a href="https://github.com/adamjeremy-sk/WeatherAPP">Source</a>
-        </td>
-      </tr>
-    </table>
+      <h2>What it is</h2>
+      <p>
+        WeatherAPP Libre is a weather, natural-light and sky-almanac planner for Android, designed
+        for photographers, anglers, hunters and amateur astronomers whose plans depend on more than
+        the daily high and the chance of rain. Every city is selected by hand, so the app requests no
+        location permission, and it ships no advertising, user accounts, analytics or tracking of any
+        kind.
+      </p>
+      <p>
+        Users choose among five numerical forecast models, ECCC GEM, NOAA GFS and GEFS, ECMWF and
+        CMA-GFS, and receive current conditions and 36-hour hourly and seven-day forecasts with full
+        solar and lunar detail, along with air quality, ultraviolet exposure and wind.
+      </p>
+
+      <h2>Natural light and astronomy</h2>
+      <ul class="list">
+        <li>The app calculates Golden Hour and Blue Hour windows and shows a 13-phase Natural Light
+          view.</li>
+        <li>Lunar phases come with a multi-year lunar calendar, and separate pages cover periods of
+          true astronomical darkness, night visibility and solunar activity.</li>
+        <li>These calculations use methods adapted from Jean Meeus's
+          <cite>Astronomical Algorithms</cite>.</li>
+      </ul>
+
+      <h2>Alerts, widgets and themes</h2>
+      <ul class="list">
+        <li>Official severe weather alerts come from Environment and Climate Change Canada and, for
+          European locations, from MeteoAlarm, and both are opt-in.</li>
+        <li>Home screen widgets refresh from a shared cache instead of polling independently.</li>
+        <li>Twelve themes are built in, six light and six dark, and community extensions for themes
+          and forecast providers, written as declarative manifests, are planned.</li>
+      </ul>
+
+      <h2>At a glance</h2>
+      <div class="table-wrap">
+        <table class="facts">
+          <tbody>
+            <tr><th scope="row">Version</th><td>0.8.2 (version code 30), November 3, 2026; public beta</td></tr>
+            <tr><th scope="row">Platform</th><td>Android 13 and later (minSdk 33)</td></tr>
+            <tr><th scope="row">Language</th><td>Kotlin</td></tr>
+            <tr><th scope="row">Build</th><td>Gradle (Kotlin DSL), R8 on release builds</td></tr>
+            <tr><th scope="row">Tests</th><td>243 automated tests</td></tr>
+            <tr><th scope="row">Forecast models</th><td>GEM, GFS, GEFS, ECMWF, CMA-GFS</td></tr>
+            <tr><th scope="row">Data</th><td>Open-Meteo (CC BY 4.0); ECCC CAP-CP and MeteoAlarm alerts</td></tr>
+            <tr><th scope="row">Licence</th><td>GPL-3.0</td></tr>
+            <tr><th scope="row">Links</th><td><a href="https://www.weatherapplibre.ca/">weatherapplibre.ca</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.weatherapp.libre">Google Play</a> &middot; <a href="https://github.com/adamjeremy-sk/WeatherAPP">Source code</a> &middot; <a href="https://ko-fi.com/adamjeremy">Ko-fi</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <hr>
-    <p>&copy; 2026 Adam Jeremy</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Adam Jeremy</p>
+      <p><a href="https://github.com/adamjeremy-sk">GitHub</a> &middot; <a href="https://ko-fi.com/adamjeremy">Ko-fi</a> &middot; <a href="contact.html">Contact</a></p>
+    </div>
   </footer>
-
 </body>
 </html>

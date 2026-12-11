@@ -3,60 +3,114 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@adamjeremy-sk</title>
-  <meta name="description" content="Personal site and portfolio of Adam Jeremy.">
+  <title>Adam Jeremy | @adamjeremy-sk</title>
+  <meta name="description" content="Adam Jeremy, an independent developer in Saskatoon: Vermilion Editor and WeatherAPP Libre.">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <h1>@adamjeremy-sk</h1>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">@adamjeremy-sk</a>
+      <nav aria-label="Main">
+        <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="vermilion.html">Vermilion Editor</a></li>
+        <li><a href="weatherapp.html">WeatherAPP Libre</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/adamjeremy-sk">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <nav>
-    <hr>
-    <p>
-      <strong>Home</strong> |
-      <a href="vermilion.html">Vermilion Editor</a> |
-      <a href="weatherapp.html">WeatherAPP Libre</a> |
-      <a href="contact.html">Contact</a> |
-      <a href="https://github.com/adamjeremy-sk">GitHub</a>
-    </p>
-    <hr>
-  </nav>
+  <main id="main" class="wrap">
 
-  <main>
-    <p>
-      I'm Adam Jeremy, an independent developer in Saskatoon who builds software for the
-      satisfaction of building it, and who tends to choose projects where privacy and local
-      control are part of the design rather than an afterthought. My current work includes an
-      Android weather and astronomy application that operates entirely without location
-      permissions, and a native Linux code editor with an integrated AI agent that can run on
-      local hardware. Everything I publish is released under the GNU General Public License,
-      because I believe people should be able to examine, verify and modify the software they
-      depend on every day.
-    </p>
+    <section class="hero">
+      <h1>Adam Jeremy</h1>
+      <p class="lead">Independent developer in Saskatoon, writing free software for Linux and Android</p>
+      <p>
+        I'm Adam Jeremy, an independent developer in Saskatoon who builds software for the
+        satisfaction of building it, and who tends to choose projects where privacy and local
+        control are part of the design rather than an afterthought. My current work includes an Android
+        weather and astronomy application that operates entirely without location permissions, and
+        a native Linux code editor whose planned IDE will host a coding agent that can run on local
+        hardware. Everything I publish is released under the GNU General Public License, because I
+        believe people should be able to examine, verify and modify the software they depend on
+        every day.
+      </p>
+    </section>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-head">
+            <div class="tile"><img src="images/vermilion-icon.svg" alt="" width="42" height="42"></div>
+            <div>
+              <h3><a href="vermilion.html">Vermilion Editor</a></h3>
+              <p class="meta">C++17 &middot; GTK 4 &middot; Linux</p>
+            </div>
+          </div>
+          <p>
+            A native text and source-code editor for Linux that starts in about 0.2 seconds, keeps
+            your work through a crash and compares a document with its file on disk. The light
+            editor is an alpha at version 0.1.3, and the IDE follows from version 0.2.0.
+          </p>
+          <ul class="links">
+            <li><a href="vermilion.html">About the project</a></li>
+            <li><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></li>
+            <li><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">Source code</a></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="tile"><img src="images/weatherapp-logo.png" alt="" width="42" height="42"></div>
+            <div>
+              <h3><a href="weatherapp.html">WeatherAPP Libre</a></h3>
+              <p class="meta">Kotlin &middot; Android 13 and later</p>
+            </div>
+          </div>
+          <p>
+            A weather, natural-light and sky-almanac planner for photographers, anglers, hunters
+            and stargazers, with five forecast models and no location permission. It is in public
+            beta on Google Play at version 0.8.2.
+          </p>
+          <ul class="links">
+            <li><a href="weatherapp.html">About the app</a></li>
+            <li><a href="https://www.weatherapplibre.ca/">weatherapplibre.ca</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.weatherapp.libre">Google Play</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <hr>
-    <p>&copy; 2026 Adam Jeremy</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Adam Jeremy</p>
+      <p><a href="https://github.com/adamjeremy-sk">GitHub</a> &middot; <a href="https://ko-fi.com/adamjeremy">Ko-fi</a> &middot; <a href="contact.html">Contact</a></p>
+    </div>
   </footer>
 <!-- Default Statcounter code for Personal Website
 https://www.adamjeremy-sk.com -->
-<script type="text/javascript">
-var sc_project=13365645; 
-var sc_invisible=1; 
-var sc_security="a5c8e5a6"; 
+<script>
+var sc_project=13365645;
+var sc_invisible=1;
+var sc_security="a5c8e5a6";
 </script>
-<script type="text/javascript"
-src="https://www.statcounter.com/counter/counter.js"
-async></script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
 <noscript><div class="statcounter"><a title="Web Analytics"
-href="https://statcounter.com/" target="_blank"><img
+href="https://statcounter.com/" target="_blank" rel="noopener"><img
 class="statcounter"
 src="https://c.statcounter.com/13365645/0/a5c8e5a6/1/"
 alt="Web Analytics"
-referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+referrerpolicy="no-referrer-when-downgrade"></a></div></noscript>
 <!-- End of Statcounter Code -->
 </body>
 </html>
