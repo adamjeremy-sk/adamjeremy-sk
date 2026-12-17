@@ -251,6 +251,14 @@ main.wrap {
   margin-top: 1rem;
 }
 
+.flag {
+  display: inline-block;
+  width: 1.2em;
+  height: 0.8em;
+  vertical-align: -0.04em;
+  border-radius: 2px;
+}
+
 .keep {
   white-space: nowrap;
 }
@@ -544,7 +552,7 @@ tbody th {
 
 /* Contact form */
 .form {
-  max-width: 36rem;
+  max-width: none;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
