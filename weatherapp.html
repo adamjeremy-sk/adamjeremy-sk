@@ -41,7 +41,7 @@
 
       <ul class="pills" aria-label="Status">
         <li>Public beta on Google Play</li>
-        <li>0.8.2, November 3, 2026</li>
+        <li>0.9.0, December 15, 2026</li>
         <li>Android 13 and later</li>
       </ul>
 
@@ -62,7 +62,8 @@
       <p>
         Users choose among five numerical forecast models, ECCC GEM, NOAA GFS and GEFS, ECMWF and
         CMA-GFS, and receive current conditions and 36-hour hourly and seven-day forecasts with full
-        solar and lunar detail, along with air quality, ultraviolet exposure and wind.
+        solar and lunar detail, along with air quality, ultraviolet exposure and wind. The interface
+        is available in English and French.
       </p>
 
       <h2>Natural light and astronomy</h2>
@@ -78,21 +79,46 @@
       <h2>Alerts, widgets and themes</h2>
       <ul class="list">
         <li>Official severe weather alerts come from Environment and Climate Change Canada and, for
-          European locations, from MeteoAlarm, and both are opt-in.</li>
-        <li>Home screen widgets refresh from a shared cache instead of polling independently.</li>
+          European locations, from MeteoAlarm, and both are opt-in. Version 0.9.0 reads the
+          tornado, severe thunderstorm and tsunami warnings that Environment Canada publishes
+          separately, covers Alberta, Yukon, the Northwest Territories, Nunavut, Gatineau and the
+          &Icirc;les-de-la-Madeleine, and keeps two saved places in one region apart.</li>
+        <li>An alert that has ended leaves the screen at once, and when one message covers several
+          areas, the app shows the severity and end time for your own.</li>
+        <li>Home screen widgets in three sizes refresh from a shared cache instead of polling
+          independently, follow any theme of the app, and have an opacity slider for a clear view
+          against your wallpaper.</li>
         <li>Twelve themes are built in, six light and six dark, and community extensions for themes
           and forecast providers, written as declarative manifests, are planned.</li>
       </ul>
+
+      <h2>Privacy</h2>
+      <p>
+        The app asks for no location permission, and the website that supplies its information
+        screens no longer counts visitors. Since 0.9.0, saved places, settings and alert choices
+        stay out of Android backups and phone-to-phone transfers, so a new phone starts clean and
+        you set the app up again. Clearing the cache also clears stored alerts, and the Cached Data
+        Inspector lists them.
+      </p>
+
+      <h2>What comes next</h2>
+      <p>
+        The public roadmap lists meteor shower tracking that works on the device from the radiant
+        and your dark-sky conditions, an aurora and space-weather forecast from NOAA data, a
+        catalog of community extensions for themes and forecast providers, and official alerts for
+        the United States and Australia. Meanwhile the work goes into the alert pipeline, the
+        astronomical calculations and the checks that guard them.
+      </p>
 
       <h2>At a glance</h2>
       <div class="table-wrap">
         <table class="facts">
           <tbody>
-            <tr><th scope="row">Version</th><td>0.8.2 (version code 30), November 3, 2026; public beta</td></tr>
+            <tr><th scope="row">Version</th><td>0.9.0 (version code 31), December 15, 2026; public beta</td></tr>
             <tr><th scope="row">Platform</th><td>Android 13 and later (minSdk 33)</td></tr>
             <tr><th scope="row">Language</th><td>Kotlin</td></tr>
             <tr><th scope="row">Build</th><td>Gradle (Kotlin DSL), R8 on release builds</td></tr>
-            <tr><th scope="row">Tests</th><td>243 automated tests</td></tr>
+            <tr><th scope="row">Tests</th><td>366 automated tests</td></tr>
             <tr><th scope="row">Forecast models</th><td>GEM, GFS, GEFS, ECMWF, CMA-GFS</td></tr>
             <tr><th scope="row">Data</th><td>Open-Meteo (CC BY 4.0); ECCC CAP-CP and MeteoAlarm alerts</td></tr>
             <tr><th scope="row">Licence</th><td>GPL-3.0</td></tr>

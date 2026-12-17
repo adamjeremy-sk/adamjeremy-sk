@@ -40,9 +40,9 @@
       </div>
 
       <ul class="pills" aria-label="Status">
-        <li>Light editor: alpha, 0.1.3</li>
-        <li>IDE: from 0.2.0</li>
-        <li>37% of the work to 1.0</li>
+        <li>Light editor: alpha, 0.1.7</li>
+        <li>IDE: in development, first release 0.2.0</li>
+        <li>34% of the work to 1.0</li>
       </ul>
 
       <p class="buttons">
@@ -56,16 +56,18 @@
         Vermilion Editor is a native text and source-code editor for Linux, written in C++17
         directly on the C interfaces of GTK 4 and GtkSourceView 5, with no Electron, browser engine
         or language binding between it and the desktop. It ships as three programs from one code
-        base: the light editor <code>vermilion</code>, which is what the 0.1 releases contain; the
-        IDE <code>vermilion-ide</code>, which adds projects, a build, code intelligence, an Agent
-        tab and a debugger from version 0.2.0 onwards; and <code>ctxmon</code>, a monitor for
-        llama.cpp servers.
+        base: the light editor <code>vermilion</code>, which is what the 0.1 releases contain and
+        what has replaced gedit and Mousepad on my own system; the IDE <code>vermilion-ide</code>,
+        which the repository already builds in an early form and which gains projects, a build,
+        code intelligence, an Agent tab and a debugger from version 0.2.0 onwards; and
+        <code>ctxmon</code>, a monitor for llama.cpp servers.
       </p>
       <p>
         On Ubuntu 24.04, 26.04 and 26.10, a PPA installs Vermilion and delivers every later version
         with the rest of the system's updates, while on other systems the <code>.tar.gz</code> file
         of a GitHub release carries an installer that copies it into the home folder without a
-        password.
+        password. Each release publishes signed checksums, and GitHub attests that the project's
+        release workflow built every file, so a download can be verified before it is installed.
       </p>
 
       <h2>What the light editor does today</h2>
@@ -78,6 +80,12 @@
           a failed save cannot damage your file.</li>
         <li>Encodings and line endings are kept as found, and a file that another program changes
           reloads by itself, or asks first when you have unsaved edits.</li>
+        <li>Odd files are handled with care: a file that is invalid in UTF-16 or Windows-1252 opens
+          read-only with the bad part shown as escapes, a pipe, device or folder given as a file is
+          refused at once, a network share that does not answer holds up only its own file, and
+          a file over 100 MB, unless Settings says otherwise, is opened only after you confirm.</li>
+        <li>The window opens at the size Settings gives, the tabs of the last session come back, and
+          File &rarr; Open Recent lists the last six files.</li>
         <li>A side-by-side compare shows a document beside its file on disk, or two files with
           <code>vermilion --diff</code>, with the changed lines coloured and F3 moving between the
           differences.</li>
@@ -93,18 +101,23 @@
       <h2>What comes next</h2>
       <p>
         Each version adds part of the IDE, and smaller releases come between them whenever finished
-        work is worth shipping or a bug is fixed.
+        work is worth shipping or a bug is fixed. There are no alpha releases: each milestone ends
+        with two release candidates, such as <code>0.2.0~rc1</code>, and each one is tested by a
+        round of attacks, with its fixes made before the next, before the version itself reaches the
+        PPA.
       </p>
       <ol class="steps">
-        <li><span class="version">0.2.0~alpha1</span> The IDE's first alpha brings projects, the
-          Panel that holds its tools, and the Explorer.</li>
-        <li><span class="version">0.2.0</span> The IDE gains build and run, a Problems list, Find in
-          Files, and code intelligence through clangd.</li>
+        <li><span class="version">0.2.0</span> The IDE's first release brings projects, encrypted
+          projects, the Panel that holds its tools, and the Explorer. Projects are already built in
+          the core, and the encrypted kind comes next.</li>
+        <li><span class="version">0.2.x</span> Later 0.2 releases add build and run, a Problems list,
+          Find in Files, code intelligence through clangd, and a snap that holds both editors.</li>
         <li><span class="version">0.3.0</span> The Agent tab runs an outside coding agent through the
           Agent Client Protocol, OpenCode first, so a local llama.cpp server is a setting of the
-          agent and Vermilion stores no key.</li>
-        <li><span class="version">0.4.0</span> ctxmon gets its window, inside the IDE and as a program
-          of its own, together with a VTE terminal.</li>
+          agent and Vermilion stores no key. Later 0.3 releases add an agent of Vermilion's own.</li>
+        <li><span class="version">0.4.0</span> ctxmon gets its window and the readings of the PC,
+          inside the IDE and as a program of its own, together with a VTE terminal, and the last
+          Python file leaves the repository.</li>
         <li><span class="version">0.5.0</span> A debugger drives gdb through its Debug Adapter
           Protocol, with breakpoints in the gutter, stepping, and the call stack with each frame's
           variables.</li>
@@ -116,8 +129,22 @@
       </ol>
       <p>
         Vermilion has no plugin system: the Agent Client Protocol, an MCP server of its own that
-        shows agents the open tabs but edits nothing, and the language server and debug adapter
-        protocols are how other programs extend it.
+        shows agents the open tabs and lets them edit only the text of a tab, where each change
+        waits unsaved until someone reviews it, and the language server and debug adapter protocols
+        are how other programs extend it. Git integration, spell checking and printing are not
+        scheduled, and a plugin system is open to a contributor through an accepted issue.
+      </p>
+
+      <h2>Encrypted projects</h2>
+      <p>
+        A project made as encrypted lives in a container file of the LUKS format that Linux uses
+        for whole disks, named by eight random digits, so that no file name or list outside it
+        gives the project away. It is sealed with AES-256 and argon2id, opens with a password of at
+        least 15 characters, and has a recovery key that is shown once. A guard locks it when you
+        close the project, after five minutes without input, when the computer sleeps and after a
+        crash, and the project's unsaved text and recent files stay inside the container. A
+        security key such as a YubiKey is planned as a second factor, released only after a test
+        with a real one.
       </p>
 
       <h2>ctxmon, the model monitor</h2>
@@ -135,12 +162,13 @@
       <div class="table-wrap">
         <table class="facts">
           <tbody>
-            <tr><th scope="row">Version</th><td>0.1.7, December 15, 2026; the light editor is an alpha and the IDE is in development.</td></tr>
+            <tr><th scope="row">Version</th><td>0.1.7, December 15, 2026; the light editor is an alpha and the IDE is in development</td></tr>
             <tr><th scope="row">Progress</th><td>34% of the work to 1.0</td></tr>
             <tr><th scope="row">Language</th><td>C++17, about 40,000 lines excluding tests</td></tr>
-            <tr><th scope="row">Toolkit</th><td>GTK 4 and GtkSourceView 5 through their C interfaces; GLib, json-glib, libsoup 3, VTE</td></tr>
+            <tr><th scope="row">Toolkit</th><td>GTK 4 and GtkSourceView 5 through their C interfaces; GLib, json-glib, libsoup 3, expat, VTE</td></tr>
             <tr><th scope="row">Programs</th><td><code>vermilion</code>, <code>vermilion-ide</code>, <code>ctxmon</code></td></tr>
             <tr><th scope="row">Install</th><td>PPA for Ubuntu 24.04, 26.04 and 26.10; <code>.tar.gz</code> with an installer elsewhere</td></tr>
+            <tr><th scope="row">Releases</th><td>Signed checksums, and GitHub attestations that the release workflow built each file</td></tr>
             <tr><th scope="row">Tests</th><td>2,809, run by GitHub Actions on three Ubuntu releases</td></tr>
             <tr><th scope="row">Platform</th><td>Linux, under Wayland or X11; English interface</td></tr>
             <tr><th scope="row">Development</th><td>Small audited steps, called gates, each with its own tests</td></tr>
@@ -186,7 +214,7 @@
         <table class="compare">
           <thead><tr><th scope="col"></th><th scope="col" class="ours">Vermilion (<code>vermilion-ide</code>)</th><th scope="col">Zed</th><th scope="col">Notepatra</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Latest release</th><td class="ours">Planned (0.2.0)</td><td>1.31.0</td><td>0.1.136</td></tr>
+            <tr><th scope="row">Latest release</th><td class="ours">Planned (0.2.0)</td><td>1.32.0</td><td>0.1.136</td></tr>
             <tr><th scope="row">Written in</th><td class="ours">C++17</td><td>Rust</td><td>C++ and Rust</td></tr>
             <tr><th scope="row">Interface</th><td class="ours">GTK 4</td><td>GPUI</td><td>Qt 5</td></tr>
             <tr><th scope="row">Platforms</th><td class="ours">Linux</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td></tr>
@@ -196,6 +224,7 @@
             <tr><th scope="row">Outside agents</th><td class="ours">Planned (0.3.0)</td><td>Yes</td><td>Yes</td></tr>
             <tr><th scope="row">Diff view</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td></tr>
             <tr><th scope="row">Git</th><td class="ours">&mdash;</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Encrypted projects</th><td class="ours">Planned (0.2.0)</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><th scope="row">Terminal</th><td class="ours">Planned (0.4.0)</td><td>Yes</td><td>Yes</td></tr>
             <tr><th scope="row">Debugger</th><td class="ours">Planned (0.5.0)</td><td>Yes</td><td>&mdash;</td></tr>
             <tr><th scope="row">Plugins</th><td class="ours">&mdash;</td><td>Yes</td><td>Yes</td></tr>
@@ -215,7 +244,7 @@
         not offer the feature, or that its own documentation does not mention it, while "Planned"
         gives the Vermilion version that should bring it. The data comes from the project's
         <a href="https://github.com/adamjeremy-sk/Vermilion-Editor/blob/main/docs/about/comparison.md">comparison page</a>, updated on
-        December 7, 2026.
+        December 15, 2026.
       </p>
     </div>
   </main>
