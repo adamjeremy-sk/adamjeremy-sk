@@ -62,9 +62,9 @@
       </div>
 
       <ul class="pills" aria-label="Status">
-        <li>Light editor: alpha, 0.1.7</li>
+        <li>Light editor: beta, 0.1.8</li>
         <li>IDE: in development, first release 0.2.0</li>
-        <li>34% of the work to 1.0</li>
+        <li>36% of the work to 1.0</li>
       </ul>
 
       <p class="buttons">
@@ -77,12 +77,15 @@
       <p>
         Vermilion Editor is a native text and source-code editor for Linux, written in C++17
         directly on the C interfaces of GTK 4 and GtkSourceView 5, with no Electron, browser engine
-        or language binding between it and the desktop. It ships as three programs from one code
-        base: the light editor <code>vermilion</code>, which is what the 0.1 releases contain and
-        what has replaced gedit and Mousepad on my own system; the IDE <code>vermilion-ide</code>,
-        which the repository already builds in an early form and which gains projects, a build,
-        code intelligence, an Agent tab and a debugger from version 0.2.0 onwards; and
-        <code>ctxmon</code>, a monitor for llama.cpp servers.
+        or language binding between it and the desktop. It is three separate programs, each in a
+        package of its own, built from one code base and sharing one version number: the light
+        editor <code>vermilion</code>, which the 0.1 releases contain and which has replaced gedit
+        and Mousepad on my own system; the IDE <code>vermilion-ide</code>, which the repository
+        already builds in an early form and which is released from version 0.2.0 with projects, and
+        later a build, code intelligence, an Agent tab and a debugger; and <code>ctxmon</code>, a
+        monitor for llama.cpp servers, released from version 0.4.0. The IDE does not replace the
+        light editor: from 0.2.0 either editor can be installed and used on its own, or both side
+        by side.
       </p>
       <p>
         On Ubuntu 24.04, 26.04 and 26.10, a PPA installs Vermilion and delivers every later version
@@ -116,6 +119,9 @@
         <li>Every command sits in a menu that displays its shortcut, so the editor needs no toolbar,
           and its one classic style, in the manner of Windows 2000, comes in a light and a dark
           palette.</li>
+        <li>Spell checking, off until you turn it on, checks the comments and strings of code and the
+          whole of a plain text file, with a dotted red line under a misspelt word, corrections on its
+          right-click menu, and F7 and Shift+F7 to move between misspelt words.</li>
         <li>F1 opens the whole manual in its own window, with contents, a search, and Back and
           Forward.</li>
       </ul>
@@ -184,14 +190,14 @@
       <div class="table-wrap">
         <table class="facts">
           <tbody>
-            <tr><th scope="row">Version</th><td>0.1.7, December 15, 2026; the light editor is an alpha and the IDE is in development</td></tr>
-            <tr><th scope="row">Progress</th><td>34% of the work to 1.0</td></tr>
-            <tr><th scope="row">Language</th><td>C++17, about 40,000 lines excluding tests</td></tr>
-            <tr><th scope="row">Toolkit</th><td>GTK 4 and GtkSourceView 5 through their C interfaces; GLib, json-glib, libsoup 3, expat, VTE</td></tr>
+            <tr><th scope="row">Version</th><td>0.1.8, December 20, 2026; the light editor is a beta and the IDE is in development</td></tr>
+            <tr><th scope="row">Progress</th><td>36% of the work to 1.0</td></tr>
+            <tr><th scope="row">Language</th><td>C++17, about 50,400 lines excluding tests</td></tr>
+            <tr><th scope="row">Toolkit</th><td>GTK 4 and GtkSourceView 5 through their C interfaces; GLib, json-glib, libsoup 3, expat, VTE, Enchant 2</td></tr>
             <tr><th scope="row">Programs</th><td><code>vermilion</code>, <code>vermilion-ide</code>, <code>ctxmon</code></td></tr>
             <tr><th scope="row">Install</th><td>PPA for Ubuntu 24.04, 26.04 and 26.10; <code>.tar.gz</code> with an installer elsewhere</td></tr>
             <tr><th scope="row">Releases</th><td>Signed checksums, and GitHub attestations that the release workflow built each file</td></tr>
-            <tr><th scope="row">Tests</th><td>2,809, run by GitHub Actions on three Ubuntu releases</td></tr>
+            <tr><th scope="row">Tests</th><td>3,283, run by GitHub Actions on three Ubuntu releases</td></tr>
             <tr><th scope="row">Platform</th><td>Linux, under Wayland or X11; English interface</td></tr>
             <tr><th scope="row">Development</th><td>Small audited steps, called gates, each with its own tests</td></tr>
             <tr><th scope="row">Licence</th><td>GPL-3.0-or-later</td></tr>
@@ -204,8 +210,8 @@
     <h2>How it compares</h2>
     <div class="prose">
       <p>
-        Vermilion ships two editors, so its comparison page sets each beside editors of its own
-        kind: the light editor beside four plain text and code editors, and the in-development IDE
+        Vermilion's two editors are separate programs, so its comparison page sets each beside
+        editors of its own kind: the light editor beside four plain text and code editors, and the in-development IDE
         beside Zed and Notepatra, two code editors that pair editing with an AI agent.
       </p>
     </div>
@@ -215,7 +221,7 @@
         <table class="compare compare-wide">
           <thead><tr><th scope="col"></th><th scope="col" class="ours">Vermilion (<code>vermilion</code>)</th><th scope="col">gedit</th><th scope="col">Mousepad</th><th scope="col">Notepad++</th><th scope="col">Crimson Editor</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Latest release</th><td class="ours">0.1.7</td><td>51.1</td><td>0.7.0</td><td>8.9.9.1</td><td>3.94</td></tr>
+            <tr><th scope="row">Latest release</th><td class="ours">0.1.8</td><td>51.1</td><td>0.7.0</td><td>8.9.9.1</td><td>3.94</td></tr>
             <tr><th scope="row">Written in</th><td class="ours">C++17</td><td>C</td><td>C</td><td>C++</td><td>C++</td></tr>
             <tr><th scope="row">Interface</th><td class="ours">GTK 4</td><td>GTK 3</td><td>GTK 3</td><td>Win32</td><td>MFC</td></tr>
             <tr><th scope="row">Platforms</th><td class="ours">Linux</td><td>Linux, macOS, Windows</td><td>Linux, BSD</td><td>Windows</td><td>Windows</td></tr>
@@ -223,7 +229,7 @@
             <tr><th scope="row">Recovery after a crash</th><td class="ours">Yes</td><td>&mdash;</td><td>Yes</td><td>Yes</td><td>&mdash;</td></tr>
             <tr><th scope="row">Compare with the file on disk</th><td class="ours">Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><th scope="row">Printing</th><td class="ours">&mdash;</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Spell checking</th><td class="ours">&mdash;</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes</td></tr>
+            <tr><th scope="row">Spell checking</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes</td></tr>
             <tr><th scope="row">Plugins</th><td class="ours">&mdash;</td><td>Yes</td><td>Yes</td><td>Yes</td><td>&mdash;</td></tr>
             <tr><th scope="row">Macros</th><td class="ours">&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>Yes</td><td>Yes</td></tr>
             <tr><th scope="row">Made by</th><td class="ours">Adam Hainstock</td><td>gedit Technology</td><td>The Xfce project</td><td>Don Ho and contributors</td><td><a href="https://github.com/igkang00/CrimsonEditor">Ingyu Kang</a></td></tr>
@@ -236,7 +242,7 @@
         <table class="compare">
           <thead><tr><th scope="col"></th><th scope="col" class="ours">Vermilion (<code>vermilion-ide</code>)</th><th scope="col">Zed</th><th scope="col">Notepatra</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Latest release</th><td class="ours">Planned (0.2.0)</td><td>1.32.0</td><td>0.1.136</td></tr>
+            <tr><th scope="row">Latest release</th><td class="ours">Planned (0.2.0)</td><td>1.33.0</td><td>0.1.137</td></tr>
             <tr><th scope="row">Written in</th><td class="ours">C++17</td><td>Rust</td><td>C++ and Rust</td></tr>
             <tr><th scope="row">Interface</th><td class="ours">GTK 4</td><td>GPUI</td><td>Qt 5</td></tr>
             <tr><th scope="row">Platforms</th><td class="ours">Linux</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td></tr>
@@ -266,7 +272,7 @@
         not offer the feature, or that its own documentation does not mention it, while "Planned"
         gives the Vermilion version that should bring it. The data comes from the project's
         <a href="https://github.com/adamjeremy-sk/Vermilion-Editor/blob/main/docs/about/comparison.md">comparison page</a>, updated on
-        December 15, 2026.
+        December 20, 2026.
       </p>
     </div>
   </main>
