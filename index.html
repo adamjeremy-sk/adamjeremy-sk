@@ -4,11 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adam Jeremy | @adamjeremy-sk</title>
-  <meta name="description" content="Adam Jeremy, an independent developer in Saskatoon: Vermilion Editor and WeatherAPP Libre.">
+  <meta name="description" content="Adam Jeremy writes open source software in Saskatchewan: Vermilion Editor for Linux and WeatherAPP Libre for Android.">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#cf3a24">
+  <meta property="og:title" content="Adam Jeremy | @adamjeremy-sk">
+  <meta property="og:description" content="Adam Jeremy writes open source software in Saskatchewan: Vermilion Editor for Linux and WeatherAPP Libre for Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adamjeremy-sk.ca/">
+  <meta property="og:image" content="https://adamjeremy-sk.ca/images/share.png">
+  <link rel="canonical" href="https://adamjeremy-sk.ca/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261217b">
+  <link rel="preload" href="fonts/FantasqueSansMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261224a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,122 +42,121 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">@adamjeremy-sk</a>
+  <div class="opening">
+    <header class="site-header wrap">
+      <a class="brand" href="index.html">Adam Jeremy</a>
       <nav aria-label="Main">
         <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="vermilion.html">Vermilion Editor</a></li>
-        <li><a href="weatherapp.html">WeatherAPP Libre</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="https://github.com/adamjeremy-sk">GitHub</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="vermilion.html">Vermilion Editor</a></li>
+          <li><a href="weatherapp.html">WeatherAPP Libre</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/adamjeremy-sk">GitHub</a></li>
         </ul>
       </nav>
+    </header>
+    <div class="wrap">
+      <h1 class="statement"><span>I write open source software.</span> <span>You should own what you buy.</span> <span>Slava Ukraini. <svg class="flag" width="36" height="24" viewBox="0 0 3 2" role="img" aria-label="Flag of Ukraine"><rect width="3" height="1" fill="#0057b7"/><rect y="1" width="3" height="1" fill="#ffd700"/></svg></span></h1>
     </div>
-  </header>
+  </div>
 
-  <main id="main" class="wrap">
-
-    <section class="hero">
-      <h1>Adam Jeremy</h1>
-      <p class="lead">I write open source software. You should own what you buy. <span class="keep">Slava Ukraini. <svg class="flag" width="36" height="24" viewBox="0 0 3 2" role="img" aria-label="Flag of Ukraine"><rect width="3" height="1" fill="#0057b7"/><rect y="1" width="3" height="1" fill="#ffd700"/></svg></span></p>
-    </section>
-
-    <section aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="card-head">
-            <div class="tile"><img src="images/vermilion-icon.svg" alt="" width="42" height="42"></div>
-            <div>
-              <h3><a href="vermilion.html">Vermilion Editor</a></h3>
-              <p class="meta">C++17 &middot; GTK 4 &middot; Linux</p>
-            </div>
-          </div>
-          <p>
-            A native text and source-code editor for Linux that starts in about 0.2 seconds, keeps
-            your work through a crash, compares a document with its file on disk and checks the
-            spelling of comments and strings. The light editor is a beta at version 0.1.8, and the
-            IDE, a separate program, follows from version 0.2.0.
+  <main id="main">
+    <section class="project wrap" aria-labelledby="vermilion">
+      <div class="pair">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="images/editor-dark.webp"><img class="window back" src="images/editor-light.webp" width="902" height="615" alt="Vermilion Editor with three tabs and a C++ file open"></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="images/compare-dark.webp"><img class="window front" src="images/compare-light.webp" width="1082" height="615" alt="The Compare window, with the file on disk beside the edited document and the differences coloured"></picture>
+      </div>
+      <div class="beside intro">
+        <div>
+          <h2 id="vermilion">Vermilion Editor</h2>
+          <p class="status">Version 0.1.9 for Linux, in beta</p>
+        </div>
+        <div>
+          <p class="lead">
+            A native text and source-code editor that starts in about 0.2 seconds, recovers your unsaved
+            documents after a crash, and displays the exact differences between two versions of a file.
+            Every available command is listed in an ordinary menu, beside its keyboard shortcut.
           </p>
-          <ul class="links">
-            <li><a href="vermilion.html">About the project</a></li>
-            <li><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></li>
-            <li><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">Source code</a></li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <div class="tile"><img src="images/weatherapp-logo.png" alt="" width="42" height="42"></div>
-            <div>
-              <h3><a href="weatherapp.html">WeatherAPP Libre</a></h3>
-              <p class="meta">Kotlin &middot; Android 13 and later</p>
-            </div>
-          </div>
-          <p>
-            A weather, natural-light and sky-almanac planner for photographers, anglers, hunters
-            and stargazers, with five forecast models and no location permission. It is in public
-            beta on Google Play at version 0.9.0.
-          </p>
-          <ul class="links">
-            <li><a href="weatherapp.html">About the app</a></li>
-            <li><a href="https://www.weatherapplibre.ca/">weatherapplibre.ca</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.weatherapp.libre">Google Play</a></li>
-          </ul>
-        </article>
+          <ul class="actions">
+          <li><a href="vermilion.html">About Vermilion</a></li>
+          <li><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></li>
+        </ul>
+        </div>
       </div>
     </section>
-    <section aria-labelledby="other">
-      <h2 id="other">Other projects</h2>
-      <div class="cards cards-compact">
-        <article class="card">
+
+    <div class="dusk" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <section class="night" aria-labelledby="weather">
+      <div class="evening wrap">
+        <div>
+          <h2 id="weather">WeatherAPP Libre</h2>
+          <p class="status">Version 0.10.1 for Android, in public beta</p>
+          <p class="lead intro">
+            Forecasts from five different weather models and official warnings for Canada and Europe,
+            together with the exact beginning and end of golden hour, blue hour and complete darkness
+            for any location you choose. It never requests permission to know where you are.
+          </p>
+          <ul class="actions">
+          <li><a href="https://play.google.com/store/apps/details?id=com.weatherapp.libre">Get it on Google Play</a></li>
+          <li><a href="weatherapp.html">About WeatherAPP</a></li>
+        </ul>
+        </div>
+        <div class="phones-three">
+          <img src="images/screens/current.webp" width="540" height="1171" loading="lazy" alt="Regina: the current weather with wind, air quality, sunrise, sunset and moon phase">
+          <img src="images/screens/natural-light.webp" width="540" height="1171" loading="lazy" alt="Regina: every phase of natural light of the day">
+          <img src="images/screens/hourly.webp" width="540" height="1171" loading="lazy" alt="Tofino: heavy rain hour by hour, with amounts and chances">
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="other">
+      <h2 id="other">Also on the bench</h2>
+      <ul class="shelf">
+        <li>
           <h3><a href="https://github.com/adamjeremy-sk/pcmon">pcmon</a></h3>
-          <p class="meta">C &middot; GTK 4 &middot; Linux</p>
-          <p>
-            A small window that shows processor and graphics card load, temperatures, fans, memory
-            and swap, and can read swapped-out pages back into RAM. Its sensor code is planned to
-            join the model monitor of Vermilion.
-          </p>
-          <ul class="links">
-            <li><a href="https://github.com/adamjeremy-sk/pcmon">Source code</a></li>
-          </ul>
-        </article>
-
-        <article class="card">
+          <div>
+            <p>
+              A small window for Linux that displays the processor load, temperatures, fans, memory and
+              swap of your computer, and can also move swapped memory back into RAM. Its sensor library
+              will become part of ctxmon, the monitor for llama.cpp servers that belongs to Vermilion.
+            </p>
+            <p class="made-with">Written in C with GTK 4</p>
+          </div>
+        </li>
+        <li>
           <h3><a href="https://github.com/adamjeremy-sk/tranes">tranes</a></h3>
-          <p class="meta">Fortran &middot; NES emulator</p>
-          <p>
-            An emulator that aims to match a real NTSC console cycle by cycle, odd behaviours
-            included. It is in the planning stage, so the repository holds the design and the
-            roadmap but no code yet.
-          </p>
-          <ul class="links">
-            <li><a href="https://github.com/adamjeremy-sk/tranes">Source code</a></li>
-          </ul>
-        </article>
-
-        <article class="card">
+          <div>
+            <p>
+              An NES emulator designed to reproduce the original console cycle by cycle, including its
+              peculiar behaviours. The architecture and the roadmap are already published, although the programming itself has
+              not started.
+            </p>
+            <p class="made-with">To be written in Fortran</p>
+          </div>
+        </li>
+        <li>
           <h3><a href="https://github.com/adamjeremy-sk/gate-protocol">Gate Protocol</a></h3>
-          <p class="meta">Method &middot; Markdown and scripts</p>
-          <p>
-            The method behind these projects: software built in small, audited steps, with one
-            person in charge, Claude planning each step and auditing the result, and a local model
-            or a Claude subagent writing the code.
-          </p>
-          <ul class="links">
-            <li><a href="https://github.com/adamjeremy-sk/gate-protocol">Source code</a></li>
-          </ul>
-        </article>
-      </div>
+          <div>
+            <p>
+              The method behind these projects, in which I decide what gets built, Claude plans every
+              step and audits the result, and either a local model or a Claude subagent writes the code.
+              No additional step begins until the previous one has passed its audit.
+            </p>
+            <p class="made-with">Documents and templates for any project</p>
+          </div>
+        </li>
+      </ul>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p>&copy; 2026 Adam Jeremy</p>
-      <p><a href="https://github.com/adamjeremy-sk">GitHub</a> &middot; <a href="https://ko-fi.com/adamjeremy">Ko-fi</a> &middot; <a href="contact.html">Contact</a></p>
+      <ul>
+        <li><a href="https://github.com/adamjeremy-sk">GitHub</a></li>
+        <li><a href="https://ko-fi.com/adamjeremy">Ko-fi</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
     </div>
   </footer>
 <!-- Default Statcounter code for Personal Website

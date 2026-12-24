@@ -3,12 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vermilion Editor | @adamjeremy-sk</title>
-  <meta name="description" content="Vermilion Editor, a native text and source-code editor for Linux, by Adam Jeremy.">
+  <title>Vermilion Editor | Adam Jeremy</title>
+  <meta name="description" content="Vermilion Editor 0.1.9, a native text and source-code editor for Linux, written in C++17 on GTK 4 by Adam Jeremy.">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#cf3a24">
+  <meta property="og:title" content="Vermilion Editor | Adam Jeremy">
+  <meta property="og:description" content="Vermilion Editor 0.1.9, a native text and source-code editor for Linux, written in C++17 on GTK 4 by Adam Jeremy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adamjeremy-sk.ca/vermilion.html">
+  <meta property="og:image" content="https://adamjeremy-sk.ca/images/share.png">
+  <link rel="canonical" href="https://adamjeremy-sk.ca/vermilion.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261217b">
+  <link rel="preload" href="fonts/FantasqueSansMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261224a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,252 +42,307 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">@adamjeremy-sk</a>
+  <div class="opening">
+    <header class="site-header wrap">
+      <a class="brand" href="index.html">Adam Jeremy</a>
       <nav aria-label="Main">
         <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="vermilion.html" aria-current="page">Vermilion Editor</a></li>
-        <li><a href="weatherapp.html">WeatherAPP Libre</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="https://github.com/adamjeremy-sk">GitHub</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="vermilion.html" aria-current="page">Vermilion Editor</a></li>
+          <li><a href="weatherapp.html">WeatherAPP Libre</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/adamjeremy-sk">GitHub</a></li>
         </ul>
       </nav>
+    </header>
+    <div class="title under wrap">
+      <h1>Vermilion Editor</h1>
+      <p class="tagline">All of the editor, none of the platform</p>
+      <ul class="actions">
+          <li><a href="https://github.com/adamjeremy-sk/Vermilion-Editor/releases">Download 0.1.9</a></li>
+          <li><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></li>
+          <li><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">Source code</a></li>
+        </ul>
     </div>
-  </header>
+  </div>
 
-  <main id="main" class="wrap">
-
-    <div class="prose">
-      <div class="page-head">
-        <div class="tile tile-large"><img src="images/vermilion-icon.svg" alt="" width="61" height="61"></div>
+  <main id="main">
+    <section class="project wrap" aria-labelledby="what">
+      <div class="pair">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="images/editor-dark.webp"><img class="window back" src="images/editor-light.webp" width="902" height="615" alt="Vermilion Editor with three tabs and a C++ file open"></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="images/compare-dark.webp"><img class="window front" src="images/compare-light.webp" width="1082" height="615" alt="The Compare window, with the file on disk beside the edited document and the differences coloured"></picture>
+      </div>
+      <div class="beside intro">
+        <h2 id="what">Built out of annoyance</h2>
         <div>
-          <h1>Vermilion Editor</h1>
-          <p class="tagline">All of the editor, none of the platform</p>
+          <p class="lead">
+            Vermilion is what happens when someone gets sufficiently annoyed with modern text-editor
+            interfaces, knows exactly what they would rather use, and enjoys engineering enough to
+            build the whole damn thing themselves.
+          </p>
+          <p>
+            It is written in C++17 directly on the native libraries GTK 4 and GtkSourceView 5, without
+            Electron, telemetry or an account of any kind. The light editor is already available as a
+            beta, and on my own computer it has replaced gedit and Mousepad.
+          </p>
         </div>
       </div>
+    </section>
 
-      <ul class="pills" aria-label="Status">
-        <li>Light editor: beta, 0.1.8</li>
-        <li>IDE: in development, first release 0.2.0</li>
-        <li>36% of the work to 1.0</li>
+    <section class="section wrap" aria-labelledby="does">
+      <h2 id="does">What it does</h2>
+      <ul class="points three">
+        <li>
+          <h3>Starts fast</h3>
+          <p>The window appears in about 0.2 seconds, because the program is native code that uses the
+            libraries of your own system and has no browser engine to load.</p>
+        </li>
+        <li>
+          <h3>Protects your work</h3>
+          <p>Every edited document is copied automatically and offered back after a crash, and after every
+            save the editor reads the file from the disk again to verify that it contains your text.</p>
+        </li>
+        <li>
+          <h3>Compares</h3>
+          <p>A document can be displayed beside its file on disk, the previous tab or the clipboard, and
+            any individual difference can be taken into your text with a click.</p>
+        </li>
+        <li>
+          <h3>Merges</h3>
+          <p>When another program modifies a file that you are editing, Merge brings its changes into your
+            document and asks you to decide wherever both of you edited the same lines.</p>
+        </li>
+        <li>
+          <h3>Checks spelling</h3>
+          <p>Misspelt words are underlined in ordinary text and in the comments and strings of source
+            code, and the right-click menu offers several corrections for each of them.</p>
+        </li>
+        <li>
+          <h3>Hides nothing</h3>
+          <p>Every command belongs to a menu that displays its keyboard shortcut, and F1 opens a complete
+            manual with its own contents and search.</p>
+        </li>
       </ul>
+    </section>
 
-      <p class="buttons">
-        <a class="btn btn-primary" href="https://www.vermilioneditor.org/">vermilioneditor.org</a>
-        <a class="btn" href="https://github.com/adamjeremy-sk/Vermilion-Editor/releases">Download</a>
-        <a class="btn" href="https://github.com/adamjeremy-sk/Vermilion-Editor">Source code</a>
-      </p>
+    <section class="section wrap" aria-labelledby="new">
+      <div class="beside">
+        <h2 id="new">New in 0.1.9</h2>
+        <ul class="ticks">
+          <li>A rounded, flat appearance in the style of GTK 4 is now the default, while the classic look
+            with its raised buttons remains available in Settings.</li>
+          <li>Typewriter mode, an optional setting, keeps the line you are writing in the middle of the
+            window while the document moves past it.</li>
+          <li>Merge combines your unsaved edits with those of another program, and a single Undo reverses
+            the entire operation.</li>
+          <li>Rearview Diff compares the active document with the previous tab you visited, and Compare with
+            Clipboard does the same with whatever you copied most recently.</li>
+          <li>Files that you drag from a file manager and drop anywhere on the window open immediately in
+            tabs of their own.</li>
+          <li>An unresponsive network share no longer interrupts the editor, because your other files open
+            at once and the missing one follows when it becomes available.</li>
+        </ul>
+      </div>
+      <div class="looks">
+        <figure>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="images/editor-dark.webp"><img class="window" src="images/editor-light.webp" width="902" height="615" loading="lazy" alt="The editor in its new rounded look, in the style of GTK 4"></picture>
+          <figcaption>The new look, light or dark as your desktop is</figcaption>
+        </figure>
+        <figure>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="images/editor-classic-dark.webp"><img class="window" src="images/editor-classic-light.webp" width="902" height="615" loading="lazy" alt="The same file in the classic look, with raised tabs and square corners"></picture>
+          <figcaption>The classic look, for everyone who misses raised buttons</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <h2>What it is</h2>
-      <p>
-        Vermilion Editor is a native text and source-code editor for Linux, written in C++17
-        directly on the C interfaces of GTK 4 and GtkSourceView 5, with no Electron, browser engine
-        or language binding between it and the desktop. It is three separate programs, each in a
-        package of its own, built from one code base and sharing one version number: the light
-        editor <code>vermilion</code>, which the 0.1 releases contain and which has replaced gedit
-        and Mousepad on my own system; the IDE <code>vermilion-ide</code>, which the repository
-        already builds in an early form and which is released from version 0.2.0 with projects, and
-        later a build, code intelligence, an Agent tab and a debugger; and <code>ctxmon</code>, a
-        monitor for llama.cpp servers, released from version 0.4.0. The IDE does not replace the
-        light editor: from 0.2.0 either editor can be installed and used on its own, or both side
-        by side.
-      </p>
-      <p>
-        On Ubuntu 24.04, 26.04 and 26.10, a PPA installs Vermilion and delivers every later version
-        with the rest of the system's updates, while on other systems the <code>.tar.gz</code> file
-        of a GitHub release carries an installer that copies it into the home folder without a
-        password. Each release publishes signed checksums, and GitHub attests that the project's
-        release workflow built every file, so a download can be verified before it is installed.
-      </p>
-
-      <h2>What the light editor does today</h2>
-      <ul class="list">
-        <li>It starts in about 0.2 seconds, the program is about 1 MB and its download under 500 kB,
-          and with three files open it needs about 20 MB of memory beyond what an empty GTK 4 window
-          takes.</li>
-        <li>Every edited document is copied a moment after you stop typing and offered back after a
-          crash, and a save writes a new file that replaces the old one only once it is complete, so
-          a failed save cannot damage your file.</li>
-        <li>Encodings and line endings are kept as found, and a file that another program changes
-          reloads by itself, or asks first when you have unsaved edits.</li>
-        <li>Odd files are handled with care: a file that is invalid in UTF-16 or Windows-1252 opens
-          read-only with the bad part shown as escapes, a pipe, device or folder given as a file is
-          refused at once, a network share that does not answer holds up only its own file, and
-          a file over 100 MB, unless Settings says otherwise, is opened only after you confirm.</li>
-        <li>The window opens at the size Settings gives, the tabs of the last session come back, and
-          File &rarr; Open Recent lists the last six files.</li>
-        <li>A side-by-side compare shows a document beside its file on disk, or two files with
-          <code>vermilion --diff</code>, with the changed lines coloured and F3 moving between the
-          differences.</li>
-        <li>Find and Replace handle regular expressions and their groups, and Replace All is one
-          undo step that works through a 50 MB file with 289,000 matches in about a minute.</li>
-        <li>Every command sits in a menu that displays its shortcut, so the editor needs no toolbar,
-          and its one classic style, in the manner of Windows 2000, comes in a light and a dark
-          palette.</li>
-        <li>Spell checking, off until you turn it on, checks the comments and strings of code and the
-          whole of a plain text file, with a dotted red line under a misspelt word, corrections on its
-          right-click menu, and F7 and Shift+F7 to move between misspelt words.</li>
-        <li>F1 opens the whole manual in its own window, with contents, a search, and Back and
-          Forward.</li>
-      </ul>
-
-      <h2>What comes next</h2>
-      <p>
-        Each version adds part of the IDE, and smaller releases come between them whenever finished
-        work is worth shipping or a bug is fixed. There are no alpha releases: each milestone ends
-        with two release candidates, such as <code>0.2.0~rc1</code>, and each one is tested by a
-        round of attacks, with its fixes made before the next, before the version itself reaches the
-        PPA.
-      </p>
-      <ol class="steps">
-        <li><span class="version">0.2.0</span> The IDE's first release brings projects, encrypted
-          projects, the Panel that holds its tools, and the Explorer. Projects are already built in
-          the core, and the encrypted kind comes next.</li>
-        <li><span class="version">0.2.x</span> Later 0.2 releases add build and run, a Problems list,
-          Find in Files, code intelligence through clangd, and a snap that holds both editors.</li>
-        <li><span class="version">0.3.0</span> The Agent tab runs an outside coding agent through the
-          Agent Client Protocol, OpenCode first, so a local llama.cpp server is a setting of the
-          agent and Vermilion stores no key. Later 0.3 releases add an agent of Vermilion's own.</li>
-        <li><span class="version">0.4.0</span> ctxmon gets its window and the readings of the PC,
-          inside the IDE and as a program of its own, together with a VTE terminal, and the last
-          Python file leaves the repository.</li>
-        <li><span class="version">0.5.0</span> A debugger drives gdb through its Debug Adapter
-          Protocol, with breakpoints in the gutter, stepping, and the call stack with each frame's
-          variables.</li>
-        <li><span class="version">0.6.0</span> The New Project wizard arrives, with a display of what
-          an agent's work would cost on a paid model, commands that split agent work into small
-          audited steps, and code checks with sanitizers, coverage and fuzz tests.</li>
-        <li><span class="version">0.9.0</span> Packaging and notices come last, followed by an
-          eight-week beta and then 1.0.0.</li>
+    <section class="section wrap" aria-labelledby="next">
+      <div class="beside">
+        <div>
+          <h2 id="next">Next, the IDE</h2>
+          <svg class="progress" viewBox="0 0 100 1" preserveAspectRatio="none" role="img" aria-label="40% of the work to version 1.0 is done"><rect width="40" height="1"/></svg>
+          <p class="note">40% of the work to version 1.0 is done</p>
+        </div>
+        <div>
+          <p>
+            Vermilion is three separate programs built from a single code base. The IDE,
+            <code>vermilion-ide</code>, will accompany the light editor instead of replacing it, and
+            <code>ctxmon</code> will monitor llama.cpp servers and the computer that runs them.
+          </p>
+          <p>
+            The IDE's first release introduces encrypted projects, each stored in an AES-256 container
+            that locks automatically when you close it, leave it idle or put the computer to sleep.
+            The encryption and the guard responsible for the locking are already built, and they have
+            been through several rounds of deliberate attacks.
+            <a href="https://www.vermilioneditor.org/encrypted-projects.html">The security page explains how they are protected
+            and tested</a>.
+          </p>
+        </div>
+      </div>
+      <ol class="versions">
+        <li><strong>0.2.0</strong> <span>Projects, encrypted projects, the Explorer and the Panel that holds the tools</span></li>
+        <li><strong>0.2.x</strong> <span>Build and run, Find in Files, and code intelligence through clangd</span></li>
+        <li><strong>0.3.0</strong> <span>An Agent tab for outside coding agents, then an agent of Vermilion's own</span></li>
+        <li><strong>0.4.0</strong> <span>ctxmon and the terminal</span></li>
+        <li><strong>0.5.0</strong> <span>A debugger that drives gdb</span></li>
+        <li><strong>0.6.0</strong> <span>The New Project wizard, sanitizers, coverage and fuzz tests</span></li>
+        <li><strong>0.9.0</strong> <span>Final packaging, then a beta of eight weeks</span></li>
+        <li><strong>1.0.0</strong> <span>The whole plan, built</span></li>
       </ol>
-      <p>
-        Vermilion has no plugin system: the Agent Client Protocol, an MCP server of its own that
-        shows agents the open tabs and lets them edit only the text of a tab, where each change
-        waits unsaved until someone reviews it, and the language server and debug adapter protocols
-        are how other programs extend it. Git integration, spell checking and printing are not
-        scheduled, and a plugin system is open to a contributor through an accepted issue.
-      </p>
+    </section>
 
-      <h2>Encrypted projects</h2>
-      <p>
-        A project made as encrypted lives in a container file of the LUKS format that Linux uses
-        for whole disks, named by eight random digits, so that no file name or list outside it
-        gives the project away. It is sealed with AES-256 and argon2id, opens with a password of at
-        least 15 characters, and has a recovery key that is shown once. A guard locks it when you
-        close the project, after five minutes without input, when the computer sleeps and after a
-        crash, and the project's unsaved text and recent files stay inside the container. A
-        security key such as a YubiKey is planned as a second factor, released only after a test
-        with a real one.
+    <section class="section wrap" aria-labelledby="compare">
+      <div class="beside">
+        <h2 id="compare">How it compares</h2>
+        <div>
+          <p>
+            The rows deliberately include features that the other editors offer and Vermilion does not. A
+            dash means that an editor does not have the feature, Optional that it has to be activated
+            first, and Separate that it requires an additional installation.
+          </p>
+        </div>
+      </div>
+      <details open>
+        <summary>The light editor beside GNOME Text Editor, Mousepad, KWrite and gedit</summary>
+        <section class="table-wrap" aria-label="Comparison of the light editor" tabindex="0">
+        <table class="compare">
+          <thead><tr><td></td><th scope="col" class="ours">Vermilion (<code>vermilion</code>)</th><th scope="col">GNOME Text Editor</th><th scope="col">Mousepad</th><th scope="col">KWrite</th><th scope="col">gedit</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Latest release</th><td class="ours">0.1.9 (2026-12-24)</td><td>51.0 (2026-09-14)</td><td>0.7.1 (2026-12-22)</td><td>26.12.0 (2026-12-10)</td><td>51.1 (2026-11-23)</td></tr>
+            <tr><th scope="row">Stage</th><td class="ours">Beta</td><td>Stable</td><td>Stable</td><td>Stable</td><td>Stable</td></tr>
+            <tr><th scope="row">Homepage</th><td class="ours"><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></td><td><a href="https://apps.gnome.org/TextEditor/">apps.gnome.org</a></td><td><a href="https://docs.xfce.org/apps/mousepad/start">docs.xfce.org</a></td><td><a href="https://apps.kde.org/kwrite/">apps.kde.org</a></td><td><a href="https://gedit-text-editor.org/">gedit-text-editor.org</a></td></tr>
+            <tr><th scope="row">Project page</th><td class="ours"><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">GitHub</a></td><td><a href="https://gitlab.gnome.org/GNOME/gnome-text-editor">GNOME GitLab</a></td><td><a href="https://gitlab.xfce.org/apps/mousepad">Xfce GitLab</a></td><td><a href="https://invent.kde.org/utilities/kate">KDE Invent</a></td><td><a href="https://gitlab.gnome.org/World/gedit/gedit">GNOME GitLab</a></td></tr>
+            <tr><th scope="row">Made by</th><td class="ours">Adam Hainstock</td><td>The GNOME Project</td><td>The Xfce project</td><td>KDE</td><td>The gedit team</td></tr>
+            <tr><th scope="row">Licence</th><td class="ours">GPL-3.0-or-later</td><td>GPL-3.0-or-later</td><td>GPL-2.0-or-later</td><td>LGPL and GPL</td><td>GPL-2.0-or-later</td></tr>
+            <tr><th scope="row">Written in</th><td class="ours">C++17</td><td>C</td><td>C</td><td>C++</td><td>C</td></tr>
+            <tr><th scope="row">Interface</th><td class="ours">GTK 4</td><td>GTK 4, libadwaita</td><td>GTK 3</td><td>Qt 6</td><td>GTK 3</td></tr>
+            <tr><th scope="row">Platforms</th><td class="ours">Linux</td><td>Linux</td><td>Linux</td><td>Linux</td><td>Linux, macOS, Windows</td></tr>
+            <tr><th scope="row">Translations</th><td class="ours none">—</td><td>56</td><td>57</td><td>~50</td><td>91</td></tr>
+            <tr><th scope="row">Crash recovery</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td>Partly</td><td class="none">—</td></tr>
+            <tr><th scope="row">Safe saves</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td class="none">—</td><td>Yes</td></tr>
+            <tr><th scope="row">Saves checked</th><td class="ours">Yes</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
+            <tr><th scope="row">Tabs reopened</th><td class="ours">Optional</td><td>Yes</td><td>Optional</td><td class="none">—</td><td class="none">—</td></tr>
+            <tr><th scope="row">Automatic reload</th><td class="ours">Yes</td><td class="none">—</td><td>Optional</td><td>Optional</td><td class="none">—</td></tr>
+            <tr><th scope="row">Merging with the disk</th><td class="ours">Yes</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
+            <tr><th scope="row">Side-by-side compare</th><td class="ours">Yes</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+            <tr><th scope="row">Split view</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td>Partly</td></tr>
+            <tr><th scope="row">Several cursors</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+            <tr><th scope="row">Code folding</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+            <tr><th scope="row">Overview map</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+            <tr><th scope="row">Typewriter mode</th><td class="ours">Optional</td><td class="none">—</td><td class="none">—</td><td>Optional</td><td class="none">—</td></tr>
+            <tr><th scope="row">Snippets</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
+            <tr><th scope="row"><code>.editorconfig</code></th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+            <tr><th scope="row">Word completion</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Word count</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Protected files</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Replace across tabs</th><td class="ours none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td><td class="none">—</td></tr>
+            <tr><th scope="row">File browser</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td></tr>
+            <tr><th scope="row">Vi keys</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+            <tr><th scope="row">Spell checking</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Printing</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Plugins</th><td class="ours none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td></tr>
+            <tr><th scope="row">Manual</th><td class="ours">Built-in</td><td>Help viewer</td><td>Online</td><td>Help viewer</td><td>Help viewer</td></tr>
+            <tr><th scope="row">Usage statistics</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Optional</td><td class="none">—</td></tr>
+          </tbody>
+        </table>
+        </section>
+        <p class="note">
+          Where a cell says Partly, KWrite recovers modifications to files that were already saved but no entirely new documents,
+          and gedit displays separate groups of tabs side by side rather than one file twice. KWrite compares texts
+          only where Git is installed, and centres the cursor's line once its Autocenter cursor
+          setting is high enough. Protected files are those that require an administrator's password.
+        </p>
+      </details>
+      <details>
+        <summary>The planned IDE beside Zed, GNOME Builder, CLion and Qt Creator</summary>
+        <p class="intro">
+          The IDE has not been released, so its entire column is a plan in which a version number
+          identifies the release that should introduce the feature, whereas the other four are
+          established programs that already do considerably more than its first releases will.
+        </p>
+        <section class="table-wrap" aria-label="Comparison of the IDE" tabindex="0">
+        <table class="compare">
+          <thead><tr><td></td><th scope="col" class="ours">Vermilion (<code>vermilion-ide</code>)</th><th scope="col">Zed</th><th scope="col">GNOME Builder</th><th scope="col">CLion</th><th scope="col">Qt Creator</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Latest release</th><td class="ours">Planned</td><td>1.33.0 (2026-12-16)</td><td>50.0 (2026-03-17)</td><td>2026.3.2 (2026-12-17)</td><td>21.0.1 (2026-12-15)</td></tr>
+            <tr><th scope="row">Stage</th><td class="ours">Pre-alpha</td><td>Stable</td><td>Stable</td><td>Stable</td><td>Stable</td></tr>
+            <tr><th scope="row">Homepage</th><td class="ours"><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></td><td><a href="https://zed.dev/">zed.dev</a></td><td><a href="https://apps.gnome.org/Builder/">apps.gnome.org</a></td><td><a href="https://www.jetbrains.com/clion/">jetbrains.com</a></td><td><a href="https://www.qt.io/development/tools/qt-creator-ide">qt.io</a></td></tr>
+            <tr><th scope="row">Project page</th><td class="ours"><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">GitHub</a></td><td><a href="https://github.com/zed-industries/zed">GitHub</a></td><td><a href="https://gitlab.gnome.org/GNOME/gnome-builder">GNOME GitLab</a></td><td class="none">—</td><td><a href="https://code.qt.io/cgit/qt-creator/qt-creator.git/">Qt server</a></td></tr>
+            <tr><th scope="row">Made by</th><td class="ours">Adam Hainstock</td><td>Zed Industries</td><td>The GNOME Project</td><td>JetBrains</td><td>The Qt Company</td></tr>
+            <tr><th scope="row">Licence</th><td class="ours">GPL-3.0-or-later</td><td>GPL and Apache</td><td>GPL-3.0-or-later</td><td>Proprietary</td><td>GPL or commercial</td></tr>
+            <tr><th scope="row">Price</th><td class="ours">Free</td><td>Free or paid</td><td>Free</td><td>Free non-commercially</td><td>Free or paid</td></tr>
+            <tr><th scope="row">Made for</th><td class="ours">C, C++</td><td>Many languages</td><td>GNOME programs</td><td>C, C++</td><td>C++, Qt</td></tr>
+            <tr><th scope="row">Written in</th><td class="ours">C++17</td><td>Rust</td><td>C</td><td>Java, Kotlin</td><td>C++</td></tr>
+            <tr><th scope="row">Interface</th><td class="ours">GTK 4</td><td>GPUI</td><td>GTK 4, libadwaita</td><td>Swing</td><td>Qt 6</td></tr>
+            <tr><th scope="row">Platforms</th><td class="ours">Linux</td><td>Linux, macOS, Windows</td><td>Linux</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td></tr>
+            <tr><th scope="row">Interface languages</th><td class="ours">1</td><td>1</td><td>47</td><td>4</td><td>13</td></tr>
+            <tr><th scope="row">Encrypted projects</th><td class="ours">0.2.0</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
+            <tr><th scope="row">Code intelligence</th><td class="ours">0.2</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Symbol renaming</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Code formatting</th><td class="ours">0.2</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Find in files</th><td class="ours">0.2</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Build systems</th><td class="ours">CMake (0.2)</td><td>Tasks</td><td>Meson, CMake, others</td><td>CMake, Meson, Make</td><td>CMake, qmake, Qbs</td></tr>
+            <tr><th scope="row">Unit tests</th><td class="ours">0.6.0</td><td>Partly</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Debugger</th><td class="ours">0.5.0</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Profiling</th><td class="ours none">—</td><td class="none">—</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Git</th><td class="ours none">—</td><td>Yes</td><td>Partly</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Diff view</th><td class="ours">0.2.0</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Terminal</th><td class="ours">0.4.0</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Remote development</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Containers</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Other devices</th><td class="ours none">—</td><td>SSH</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Form designer</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td></tr>
+            <tr><th scope="row">Vi keys</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Separate</td><td>Yes</td></tr>
+            <tr><th scope="row">AI completion</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Copilot</td></tr>
+            <tr><th scope="row">Own AI agent</th><td class="ours">0.3</td><td>Yes</td><td class="none">—</td><td>Separate</td><td class="none">—</td></tr>
+            <tr><th scope="row">Outside AI agents</th><td class="ours">0.3.0</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Local AI models</th><td class="ours">0.3.0</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">llama.cpp monitor</th><td class="ours">0.4.0</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
+            <tr><th scope="row">Live collaboration</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Until 2027</td><td class="none">—</td></tr>
+            <tr><th scope="row">Plugins</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Usage statistics</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Optional</td></tr>
+          </tbody>
+        </table>
+        </section>
+        <p class="note">
+          Where a cell says Partly, Zed runs unit tests without listing them, and GNOME Builder
+          clones repositories, switches branches and marks changed lines but does not commit. CLion
+          offers live collaboration through a separate plugin whose service ends in early 2027, and
+          its free licence is for non-commercial use.
+        </p>
+      </details>
+      <p class="note intro">
+        This information was collected on December 22, 2026 from the source code, documentation and
+        release announcements of each individual project. If a cell is inaccurate or no longer current, please
+        <a href="https://github.com/adamjeremy-sk/Vermilion-Editor/issues/new/choose">open an issue</a>.
       </p>
+    </section>
 
-      <h2>ctxmon, the model monitor</h2>
-      <p>
-        ctxmon watches running llama.cpp servers, one card each, with the context in use, the
-        generation and prompt speeds, graphs of both over time, the latest requests, and warnings
-        at 80% and 95% of the context, while one more section reads the PC itself: the CPU, every
-        GPU, the fans, the memory and the swap. It began as my own Python utility, and its C++ port
-        reads a server's log together with its <code>/slots</code>, <code>/props</code> and
-        <code>/v1/models</code> responses, is tested against the output of the Python original, and
-        is hardened against hostile input with a size cap, a nesting limit and bounded file reads.
-      </p>
-
-      <h2>At a glance</h2>
+    <section class="section wrap" aria-labelledby="facts">
+      <h2 id="facts">Facts</h2>
       <div class="table-wrap">
         <table class="facts">
           <tbody>
-            <tr><th scope="row">Version</th><td>0.1.8, December 20, 2026; the light editor is a beta and the IDE is in development</td></tr>
-            <tr><th scope="row">Progress</th><td>36% of the work to 1.0</td></tr>
-            <tr><th scope="row">Language</th><td>C++17, about 50,400 lines excluding tests</td></tr>
-            <tr><th scope="row">Toolkit</th><td>GTK 4 and GtkSourceView 5 through their C interfaces; GLib, json-glib, libsoup 3, expat, VTE, Enchant 2</td></tr>
-            <tr><th scope="row">Programs</th><td><code>vermilion</code>, <code>vermilion-ide</code>, <code>ctxmon</code></td></tr>
-            <tr><th scope="row">Install</th><td>PPA for Ubuntu 24.04, 26.04 and 26.10; <code>.tar.gz</code> with an installer elsewhere</td></tr>
-            <tr><th scope="row">Releases</th><td>Signed checksums, and GitHub attestations that the release workflow built each file</td></tr>
-            <tr><th scope="row">Tests</th><td>3,283, run by GitHub Actions on three Ubuntu releases</td></tr>
-            <tr><th scope="row">Platform</th><td>Linux, under Wayland or X11; English interface</td></tr>
-            <tr><th scope="row">Development</th><td>Small audited steps, called gates, each with its own tests</td></tr>
+            <tr><th scope="row">Version</th><td>0.1.9, December 24, 2026</td></tr>
+            <tr><th scope="row">Install</th><td>PPA for Ubuntu 24.04, 26.04 and 26.10, or a <code>.tar.gz</code> with an installer for other systems</td></tr>
+            <tr><th scope="row">Checking</th><td>Signed checksums, and GitHub's attestation of the workflow that built each file</td></tr>
+            <tr><th scope="row">Code</th><td>About 70,000 lines of C++17, without the tests</td></tr>
+            <tr><th scope="row">Tests</th><td>4,166</td></tr>
+            <tr><th scope="row">Platform</th><td>Linux, under Wayland or X11, with an English interface</td></tr>
             <tr><th scope="row">Licence</th><td>GPL-3.0-or-later</td></tr>
-            <tr><th scope="row">Links</th><td><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a> &middot; <a href="https://github.com/adamjeremy-sk/Vermilion-Editor">Source code</a> &middot; <a href="https://ko-fi.com/adamjeremy">Ko-fi</a></td></tr>
           </tbody>
         </table>
       </div>
-    </div>
-
-    <h2>How it compares</h2>
-    <div class="prose">
-      <p>
-        Vermilion's two editors are separate programs, so its comparison page sets each beside
-        editors of its own kind: the light editor beside four plain text and code editors, and the in-development IDE
-        beside Zed and Notepatra, two code editors that pair editing with an AI agent.
-      </p>
-    </div>
-
-    <h3>The light editor</h3>
-      <div class="table-wrap">
-        <table class="compare compare-wide">
-          <thead><tr><th scope="col"></th><th scope="col" class="ours">Vermilion (<code>vermilion</code>)</th><th scope="col">gedit</th><th scope="col">Mousepad</th><th scope="col">Notepad++</th><th scope="col">Crimson Editor</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Latest release</th><td class="ours">0.1.8</td><td>51.1</td><td>0.7.0</td><td>8.9.9.1</td><td>3.94</td></tr>
-            <tr><th scope="row">Written in</th><td class="ours">C++17</td><td>C</td><td>C</td><td>C++</td><td>C++</td></tr>
-            <tr><th scope="row">Interface</th><td class="ours">GTK 4</td><td>GTK 3</td><td>GTK 3</td><td>Win32</td><td>MFC</td></tr>
-            <tr><th scope="row">Platforms</th><td class="ours">Linux</td><td>Linux, macOS, Windows</td><td>Linux, BSD</td><td>Windows</td><td>Windows</td></tr>
-            <tr><th scope="row">Licence</th><td class="ours">GPL-3.0-or-later</td><td>GPL-2.0-or-later</td><td>GPL-2.0-or-later</td><td>GPL-3.0-or-later</td><td>MIT</td></tr>
-            <tr><th scope="row">Recovery after a crash</th><td class="ours">Yes</td><td>&mdash;</td><td>Yes</td><td>Yes</td><td>&mdash;</td></tr>
-            <tr><th scope="row">Compare with the file on disk</th><td class="ours">Yes</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-            <tr><th scope="row">Printing</th><td class="ours">&mdash;</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Spell checking</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td>&mdash;</td><td>Yes</td></tr>
-            <tr><th scope="row">Plugins</th><td class="ours">&mdash;</td><td>Yes</td><td>Yes</td><td>Yes</td><td>&mdash;</td></tr>
-            <tr><th scope="row">Macros</th><td class="ours">&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Made by</th><td class="ours">Adam Hainstock</td><td>gedit Technology</td><td>The Xfce project</td><td>Don Ho and contributors</td><td><a href="https://github.com/igkang00/CrimsonEditor">Ingyu Kang</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-    <h3>The IDE</h3>
-      <div class="table-wrap">
-        <table class="compare">
-          <thead><tr><th scope="col"></th><th scope="col" class="ours">Vermilion (<code>vermilion-ide</code>)</th><th scope="col">Zed</th><th scope="col">Notepatra</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Latest release</th><td class="ours">Planned (0.2.0)</td><td>1.33.0</td><td>0.1.137</td></tr>
-            <tr><th scope="row">Written in</th><td class="ours">C++17</td><td>Rust</td><td>C++ and Rust</td></tr>
-            <tr><th scope="row">Interface</th><td class="ours">GTK 4</td><td>GPUI</td><td>Qt 5</td></tr>
-            <tr><th scope="row">Platforms</th><td class="ours">Linux</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td></tr>
-            <tr><th scope="row">Licence</th><td class="ours">GPL-3.0-or-later</td><td>GPL-3.0-or-later, parts Apache-2.0</td><td>GPL-3.0</td></tr>
-            <tr><th scope="row">AI agent</th><td class="ours">Planned (0.3.0)</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Local models</th><td class="ours">Planned (0.3.0)</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Outside agents</th><td class="ours">Planned (0.3.0)</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Diff view</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Git</th><td class="ours">&mdash;</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Encrypted projects</th><td class="ours">Planned (0.2.0)</td><td>&mdash;</td><td>&mdash;</td></tr>
-            <tr><th scope="row">Terminal</th><td class="ours">Planned (0.4.0)</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Debugger</th><td class="ours">Planned (0.5.0)</td><td>Yes</td><td>&mdash;</td></tr>
-            <tr><th scope="row">Plugins</th><td class="ours">&mdash;</td><td>Yes</td><td>Yes</td></tr>
-            <tr><th scope="row">Collaboration</th><td class="ours">&mdash;</td><td>Yes</td><td>&mdash;</td></tr>
-            <tr><th scope="row">llama.cpp monitor</th><td class="ours">Planned (0.4.0)</td><td>&mdash;</td><td>&mdash;</td></tr>
-            <tr><th scope="row">Telemetry</th><td class="ours">&mdash;</td><td>Yes</td><td>&mdash;</td></tr>
-            <tr><th scope="row">Paid plans</th><td class="ours">&mdash;</td><td>Yes</td><td>&mdash;</td></tr>
-            <tr><th scope="row">Made by</th><td class="ours">Adam Hainstock</td><td>Zed Industries</td><td><a href="https://github.com/singhpratech/notepatra">singhpratech</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-    <div class="prose">
-      <p class="note">
-        Each column describes the editor's latest release, and "Yes" means that the editor offers
-        the feature itself, without a plugin from another project. A dash means that the editor does
-        not offer the feature, or that its own documentation does not mention it, while "Planned"
-        gives the Vermilion version that should bring it. The data comes from the project's
-        <a href="https://github.com/adamjeremy-sk/Vermilion-Editor/blob/main/docs/about/comparison.md">comparison page</a>, updated on
-        December 20, 2026.
-      </p>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p>&copy; 2026 Adam Jeremy</p>
-      <p><a href="https://github.com/adamjeremy-sk">GitHub</a> &middot; <a href="https://ko-fi.com/adamjeremy">Ko-fi</a> &middot; <a href="contact.html">Contact</a></p>
+      <ul>
+        <li><a href="https://github.com/adamjeremy-sk">GitHub</a></li>
+        <li><a href="https://ko-fi.com/adamjeremy">Ko-fi</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
     </div>
   </footer>
 </body>
