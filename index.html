@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="gtk" data-scheme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adam Jeremy | @adamjeremy-sk</title>
-  <meta name="description" content="Adam Jeremy writes open source software in Saskatchewan: Vermilion Editor for Linux and WeatherAPP Libre for Android.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#cf3a24">
-  <meta property="og:title" content="Adam Jeremy | @adamjeremy-sk">
-  <meta property="og:description" content="Adam Jeremy writes open source software in Saskatchewan: Vermilion Editor for Linux and WeatherAPP Libre for Android.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://adamjeremy-sk.ca/">
-  <meta property="og:image" content="https://adamjeremy-sk.ca/images/share.png">
-  <link rel="canonical" href="https://adamjeremy-sk.ca/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/FantasqueSansMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261224a">
-  <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Jeremy | @adamjeremy-sk</title>
+<meta name="description" content="Adam Jeremy writes open source software in Saskatchewan: Vermilion Editor for Linux and WeatherAPP Libre for Android.">
+<meta name="theme-color" content="#0057b7">
+<link rel="canonical" href="https://adamjeremy-sk.ca/">
+<meta property="og:title" content="Adam Jeremy">
+<meta property="og:description" content="I write open source software. You should own what you buy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adamjeremy-sk.ca/">
+<meta property="og:image" content="https://adamjeremy-sk.ca/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/FantasqueSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desk.css?v=20261224d">
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -37,128 +37,278 @@
       "https://ko-fi.com/adamjeremy"
     ]
   }
-  </script>
+</script>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <div class="opening">
-    <header class="site-header wrap">
-      <a class="brand" href="index.html">Adam Jeremy</a>
-      <nav aria-label="Main">
-        <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="vermilion.html">Vermilion Editor</a></li>
-          <li><a href="weatherapp.html">WeatherAPP Libre</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="https://github.com/adamjeremy-sk">GitHub</a></li>
-        </ul>
-      </nav>
-    </header>
-    <div class="wrap">
-      <h1 class="statement"><span>I write open source software.</span> <span>You should own what you buy.</span> <span>Slava Ukraini. <svg class="flag" width="36" height="24" viewBox="0 0 3 2" role="img" aria-label="Flag of Ukraine"><rect width="3" height="1" fill="#0057b7"/><rect y="1" width="3" height="1" fill="#ffd700"/></svg></span></h1>
+  <canvas class="wall" id="sky" aria-hidden="true"></canvas>
+  <canvas class="wall" id="land" aria-hidden="true"></canvas>
+  <div class="bar"><button type="button" data-run="open weather" id="bar-time" aria-label="Time in Saskatchewan">Saskatchewan</button><button type="button" id="bar-look">Look: GTK</button></div>
+  <main>
+    <div class="words">
+      <h1>Adam Jeremy</h1>
+      <p>I write open source software.<br>You should own what you buy.<br>Slava Ukraini. <svg class="flag" width="36" height="24" viewBox="0 0 3 2" role="img" aria-label="Flag of Ukraine"><rect width="3" height="1" fill="#0057b7"/><rect y="1" width="3" height="1" fill="#ffd700"/></svg></p>
     </div>
-  </div>
-
-  <main id="main">
-    <section class="project wrap" aria-labelledby="vermilion">
-      <div class="pair">
-        <picture><source media="(prefers-color-scheme: dark)" srcset="images/editor-dark.webp"><img class="window back" src="images/editor-light.webp" width="902" height="615" alt="Vermilion Editor with three tabs and a C++ file open"></picture>
-        <picture><source media="(prefers-color-scheme: dark)" srcset="images/compare-dark.webp"><img class="window front" src="images/compare-light.webp" width="1082" height="615" alt="The Compare window, with the file on disk beside the edited document and the differences coloured"></picture>
+    <section class="win" id="w-terminal" style="--w:640px" aria-labelledby="t-terminal">
+      <header><h2 id="t-terminal">Terminal</h2><div><button type="button" class="grow" aria-label="Maximise Terminal">&#9633;</button><button type="button" class="shut" aria-label="Close Terminal">&times;</button></div></header>
+      <div class="body">
+        <div id="out" aria-live="polite"><ul><li><a href="#w-vermilion">Vermilion Editor</a>, a text and code editor for Linux</li><li><a href="#w-weather">WeatherAPP Libre</a>, weather and natural light for Android</li><li><a href="#w-pcmon">pcmon</a>, a PC in one small window</li><li><a href="#w-tranes">tranes</a>, an NES emulator, in planning</li><li><a href="#w-gate">Gate Protocol</a>, how it all gets built</li></ul></div>
+        <form class="ask needs-js" id="ask"><b aria-hidden="true">~ $</b><input type="text" id="cmd" aria-label="Command" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type help"><button type="submit" class="unseen">Run</button></form>
+        <div class="keys needs-js" id="keys"></div>
       </div>
-      <div class="beside intro">
-        <div>
-          <h2 id="vermilion">Vermilion Editor</h2>
-          <p class="status">Version 0.1.9 for Linux, in beta</p>
+    </section>
+    <section class="win" id="w-vermilion" style="--w:800px" aria-labelledby="t-vermilion">
+      <header><h2 id="t-vermilion">Vermilion Editor</h2><div><button type="button" class="grow" aria-label="Maximise Vermilion Editor">&#9633;</button><button type="button" class="shut" aria-label="Close Vermilion Editor">&times;</button></div></header>
+      <div class="body">
+        <div class="tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="v-t0" aria-controls="v-p0" aria-selected="true">About</button><button type="button" role="tab" id="v-t1" aria-controls="v-p1" aria-selected="false">New</button><button type="button" role="tab" id="v-t2" aria-controls="v-p2" aria-selected="false">Road to 1.0</button><button type="button" role="tab" id="v-t3" aria-controls="v-p3" aria-selected="false">Compare</button><button type="button" role="tab" id="v-t4" aria-controls="v-p4" aria-selected="false">Facts</button></div>
+        <div class="pane" role="tabpanel" id="v-p0" aria-labelledby="v-t0">
+          <p class="lead">Vermilion is what happens when someone gets sufficiently annoyed with modern text-editor interfaces, knows exactly what they would rather use, and enjoys engineering enough to build the whole damn thing themselves.</p>
+          <img class="shot" data-shot="editor" src="images/editor-dark.webp" width="902" height="615" alt="Vermilion Editor with three tabs and a C++ file open">
+          <div class="row"><a class="btn go" href="https://github.com/adamjeremy-sk/Vermilion-Editor/releases">Download 0.1.9</a><a class="btn" href="https://www.vermilioneditor.org/">vermilioneditor.org</a><a class="btn" href="https://github.com/adamjeremy-sk/Vermilion-Editor">Source code</a></div>
+          <p>It is a native text and source-code editor for Linux, written in C++17 directly on GTK 4 and GtkSourceView 5, without Electron, telemetry or an account of any kind.</p>
+          <ul>
+            <li>The window appears in about 0.2 seconds, because there is no browser engine to load.</li>
+            <li>Every edited document is copied automatically and offered back after a crash, and every save is read back from the disk to verify it.</li>
+            <li>A document can be compared with its file on disk, the previous tab or the clipboard, and any difference can be taken over with a click.</li>
+            <li>Misspelt words are underlined in ordinary text and in the comments and strings of source code.</li>
+            <li>Every command belongs to a menu that displays its shortcut, and F1 opens a complete manual.</li>
+          </ul>
         </div>
-        <div>
-          <p class="lead">
-            A native text and source-code editor that starts in about 0.2 seconds, recovers your unsaved
-            documents after a crash, and displays the exact differences between two versions of a file.
-            Every available command is listed in an ordinary menu, beside its keyboard shortcut.
-          </p>
-          <ul class="actions">
-          <li><a href="vermilion.html">About Vermilion</a></li>
-          <li><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></li>
-        </ul>
+        <div class="pane" role="tabpanel" id="v-p1" aria-labelledby="v-t1">
+          <img class="shot" data-shot="compare" src="images/compare-dark.webp" width="1082" height="615" alt="The Compare window, with the differences between two versions coloured">
+          <h3>New in 0.1.9</h3>
+          <ul>
+            <li>A rounded look in the style of GTK 4 is now the default, and the classic look remains in Settings. This website has both as well: try <button type="button" class="as-link" data-run="open looks">Looks</button>.</li>
+            <li>Typewriter mode keeps the line you are writing in the middle of the window.</li>
+            <li>Merge combines your unsaved edits with those of another program, and one Undo reverses it.</li>
+            <li>Rearview Diff compares the document with the previous tab, and Compare with Clipboard does the same with whatever you copied.</li>
+            <li>Files that you drop on the window open in tabs of their own.</li>
+          </ul>
+        </div>
+        <div class="pane" role="tabpanel" id="v-p2" aria-labelledby="v-t2">
+          <p>40% of the work to version 1.0 is done.</p>
+          <div class="meter" role="img" aria-label="40 percent"><i></i></div>
+          <p>Vermilion is three separate programs built from one code base: the light editor, the IDE, which will accompany it instead of replacing it, and ctxmon, which will monitor llama.cpp servers.</p>
+          <div class="list"><div><b>0.2.0</b><span>The IDE, with projects, encrypted projects and the Explorer</span></div><div><b>0.2.x</b><span>Build and run, Find in Files, code intelligence through clangd</span></div><div><b>0.3.0</b><span>An Agent tab for coding agents, a local llama.cpp server included</span></div><div><b>0.4.0</b><span>ctxmon and the terminal</span></div><div><b>0.5.0</b><span>A debugger that drives gdb</span></div><div><b>0.6.0</b><span>The New Project wizard, sanitizers, coverage and fuzz tests</span></div><div><b>0.9.0</b><span>Final packaging, then a beta of eight weeks</span></div><div><b>1.0.0</b><span>The whole plan, built</span></div></div>
+          <p>Encrypted projects are stored in an AES-256 container that locks itself when you leave it idle, close it or put the computer to sleep. <a href="https://www.vermilioneditor.org/encrypted-projects.html">How they are secured and tested</a>.</p>
+        </div>
+        <div class="pane" role="tabpanel" id="v-p3" aria-labelledby="v-t3">
+          <p>The rows deliberately include what the other editors do and Vermilion does not. A dash means that an editor does not have the feature, Optional that it has to be activated first, and Separate that it requires an additional installation.</p>
+          <h3>The light editor</h3>
+          <div class="scroll">        <table class="compare">
+<thead><tr><td></td><th scope="col" class="ours">Vermilion (<code>vermilion</code>)</th><th scope="col">GNOME Text Editor</th><th scope="col">Mousepad</th><th scope="col">KWrite</th><th scope="col">gedit</th></tr></thead>
+<tbody>
+<tr><th scope="row">Latest release</th><td class="ours">0.1.9 (2026-12-24)</td><td>51.0 (2026-09-14)</td><td>0.7.1 (2026-12-22)</td><td>26.12.0 (2026-12-10)</td><td>51.1 (2026-11-23)</td></tr>
+<tr><th scope="row">Stage</th><td class="ours">Beta</td><td>Stable</td><td>Stable</td><td>Stable</td><td>Stable</td></tr>
+<tr><th scope="row">Homepage</th><td class="ours"><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></td><td><a href="https://apps.gnome.org/TextEditor/">apps.gnome.org</a></td><td><a href="https://docs.xfce.org/apps/mousepad/start">docs.xfce.org</a></td><td><a href="https://apps.kde.org/kwrite/">apps.kde.org</a></td><td><a href="https://gedit-text-editor.org/">gedit-text-editor.org</a></td></tr>
+<tr><th scope="row">Project page</th><td class="ours"><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">GitHub</a></td><td><a href="https://gitlab.gnome.org/GNOME/gnome-text-editor">GNOME GitLab</a></td><td><a href="https://gitlab.xfce.org/apps/mousepad">Xfce GitLab</a></td><td><a href="https://invent.kde.org/utilities/kate">KDE Invent</a></td><td><a href="https://gitlab.gnome.org/World/gedit/gedit">GNOME GitLab</a></td></tr>
+<tr><th scope="row">Made by</th><td class="ours">Adam Hainstock</td><td>The GNOME Project</td><td>The Xfce project</td><td>KDE</td><td>The gedit team</td></tr>
+<tr><th scope="row">Licence</th><td class="ours">GPL-3.0-or-later</td><td>GPL-3.0-or-later</td><td>GPL-2.0-or-later</td><td>LGPL and GPL</td><td>GPL-2.0-or-later</td></tr>
+<tr><th scope="row">Written in</th><td class="ours">C++17</td><td>C</td><td>C</td><td>C++</td><td>C</td></tr>
+<tr><th scope="row">Interface</th><td class="ours">GTK 4</td><td>GTK 4, libadwaita</td><td>GTK 3</td><td>Qt 6</td><td>GTK 3</td></tr>
+<tr><th scope="row">Platforms</th><td class="ours">Linux</td><td>Linux</td><td>Linux</td><td>Linux</td><td>Linux, macOS, Windows</td></tr>
+<tr><th scope="row">Translations</th><td class="ours none">—</td><td>56</td><td>57</td><td>~50</td><td>91</td></tr>
+<tr><th scope="row">Crash recovery</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td>Partly</td><td class="none">—</td></tr>
+<tr><th scope="row">Safe saves</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td class="none">—</td><td>Yes</td></tr>
+<tr><th scope="row">Saves checked</th><td class="ours">Yes</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
+<tr><th scope="row">Tabs reopened</th><td class="ours">Optional</td><td>Yes</td><td>Optional</td><td class="none">—</td><td class="none">—</td></tr>
+<tr><th scope="row">Automatic reload</th><td class="ours">Yes</td><td class="none">—</td><td>Optional</td><td>Optional</td><td class="none">—</td></tr>
+<tr><th scope="row">Merging with the disk</th><td class="ours">Yes</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
+<tr><th scope="row">Side-by-side compare</th><td class="ours">Yes</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+<tr><th scope="row">Split view</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td>Partly</td></tr>
+<tr><th scope="row">Several cursors</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+<tr><th scope="row">Code folding</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+<tr><th scope="row">Overview map</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+<tr><th scope="row">Typewriter mode</th><td class="ours">Optional</td><td class="none">—</td><td class="none">—</td><td>Optional</td><td class="none">—</td></tr>
+<tr><th scope="row">Snippets</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
+<tr><th scope="row"><code>.editorconfig</code></th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+<tr><th scope="row">Word completion</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Word count</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Protected files</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Replace across tabs</th><td class="ours none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td><td class="none">—</td></tr>
+<tr><th scope="row">File browser</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td></tr>
+<tr><th scope="row">Vi keys</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
+<tr><th scope="row">Spell checking</th><td class="ours">Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Printing</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Plugins</th><td class="ours none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td></tr>
+<tr><th scope="row">Manual</th><td class="ours">Built-in</td><td>Help viewer</td><td>Online</td><td>Help viewer</td><td>Help viewer</td></tr>
+<tr><th scope="row">Usage statistics</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Optional</td><td class="none">—</td></tr>
+</tbody>
+</table></div>
+          <h3>The planned IDE</h3>
+          <p>The IDE has not been released, so its column is a plan in which a version number identifies the release that should introduce the feature. The other four already do considerably more than its first releases will.</p>
+          <div class="scroll">        <table class="compare">
+<thead><tr><td></td><th scope="col" class="ours">Vermilion (<code>vermilion-ide</code>)</th><th scope="col">Zed</th><th scope="col">GNOME Builder</th><th scope="col">CLion</th><th scope="col">Qt Creator</th></tr></thead>
+<tbody>
+<tr><th scope="row">Latest release</th><td class="ours">Planned</td><td>1.33.0 (2026-12-16)</td><td>50.0 (2026-03-17)</td><td>2026.3.2 (2026-12-17)</td><td>21.0.1 (2026-12-15)</td></tr>
+<tr><th scope="row">Stage</th><td class="ours">Pre-alpha</td><td>Stable</td><td>Stable</td><td>Stable</td><td>Stable</td></tr>
+<tr><th scope="row">Homepage</th><td class="ours"><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></td><td><a href="https://zed.dev/">zed.dev</a></td><td><a href="https://apps.gnome.org/Builder/">apps.gnome.org</a></td><td><a href="https://www.jetbrains.com/clion/">jetbrains.com</a></td><td><a href="https://www.qt.io/development/tools/qt-creator-ide">qt.io</a></td></tr>
+<tr><th scope="row">Project page</th><td class="ours"><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">GitHub</a></td><td><a href="https://github.com/zed-industries/zed">GitHub</a></td><td><a href="https://gitlab.gnome.org/GNOME/gnome-builder">GNOME GitLab</a></td><td class="none">—</td><td><a href="https://code.qt.io/cgit/qt-creator/qt-creator.git/">Qt server</a></td></tr>
+<tr><th scope="row">Made by</th><td class="ours">Adam Hainstock</td><td>Zed Industries</td><td>The GNOME Project</td><td>JetBrains</td><td>The Qt Company</td></tr>
+<tr><th scope="row">Licence</th><td class="ours">GPL-3.0-or-later</td><td>GPL and Apache</td><td>GPL-3.0-or-later</td><td>Proprietary</td><td>GPL or commercial</td></tr>
+<tr><th scope="row">Price</th><td class="ours">Free</td><td>Free or paid</td><td>Free</td><td>Free non-commercially</td><td>Free or paid</td></tr>
+<tr><th scope="row">Made for</th><td class="ours">C, C++</td><td>Many languages</td><td>GNOME programs</td><td>C, C++</td><td>C++, Qt</td></tr>
+<tr><th scope="row">Written in</th><td class="ours">C++17</td><td>Rust</td><td>C</td><td>Java, Kotlin</td><td>C++</td></tr>
+<tr><th scope="row">Interface</th><td class="ours">GTK 4</td><td>GPUI</td><td>GTK 4, libadwaita</td><td>Swing</td><td>Qt 6</td></tr>
+<tr><th scope="row">Platforms</th><td class="ours">Linux</td><td>Linux, macOS, Windows</td><td>Linux</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td></tr>
+<tr><th scope="row">Interface languages</th><td class="ours">1</td><td>1</td><td>47</td><td>4</td><td>13</td></tr>
+<tr><th scope="row">Encrypted projects</th><td class="ours">0.2.0</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
+<tr><th scope="row">Code intelligence</th><td class="ours">0.2</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Symbol renaming</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Code formatting</th><td class="ours">0.2</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Find in files</th><td class="ours">0.2</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Build systems</th><td class="ours">CMake (0.2)</td><td>Tasks</td><td>Meson, CMake, others</td><td>CMake, Meson, Make</td><td>CMake, qmake, Qbs</td></tr>
+<tr><th scope="row">Unit tests</th><td class="ours">0.6.0</td><td>Partly</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Debugger</th><td class="ours">0.5.0</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Profiling</th><td class="ours none">—</td><td class="none">—</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Git</th><td class="ours none">—</td><td>Yes</td><td>Partly</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Diff view</th><td class="ours">0.2.0</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Terminal</th><td class="ours">0.4.0</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Remote development</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Containers</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Other devices</th><td class="ours none">—</td><td>SSH</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Form designer</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td></tr>
+<tr><th scope="row">Vi keys</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Separate</td><td>Yes</td></tr>
+<tr><th scope="row">AI completion</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Copilot</td></tr>
+<tr><th scope="row">Own AI agent</th><td class="ours">0.3</td><td>Yes</td><td class="none">—</td><td>Separate</td><td class="none">—</td></tr>
+<tr><th scope="row">Outside AI agents</th><td class="ours">0.3.0</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Local AI models</th><td class="ours">0.3.0</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">llama.cpp monitor</th><td class="ours">0.4.0</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
+<tr><th scope="row">Live collaboration</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Until 2027</td><td class="none">—</td></tr>
+<tr><th scope="row">Plugins</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Usage statistics</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Optional</td></tr>
+</tbody>
+</table></div>
+          <p class="soft">Collected on December 22, 2026 from each project's source code, documentation and announcements. <a href="https://www.vermilioneditor.org/comparison.html">Notes and sources</a>.</p>
+        </div>
+        <div class="pane" role="tabpanel" id="v-p4" aria-labelledby="v-t4">
+          <table><tbody>
+            <tr><th scope="row">Version</th><td>0.1.9, December 24, 2026, beta</td></tr>
+            <tr><th scope="row">Install</th><td>PPA for Ubuntu 24.04, 26.04 and 26.10, or a .tar.gz with an installer</td></tr>
+            <tr><th scope="row">Checking</th><td>Signed checksums and GitHub attestations</td></tr>
+            <tr><th scope="row">Code</th><td>About 70,000 lines of C++17, without the tests</td></tr>
+            <tr><th scope="row">Tests</th><td>4,166</td></tr>
+            <tr><th scope="row">Platform</th><td>Linux, under Wayland or X11, in English</td></tr>
+            <tr><th scope="row">Licence</th><td>GPL-3.0-or-later</td></tr>
+          </tbody></table>
         </div>
       </div>
     </section>
-
-    <div class="dusk" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-    <section class="night" aria-labelledby="weather">
-      <div class="evening wrap">
-        <div>
-          <h2 id="weather">WeatherAPP Libre</h2>
-          <p class="status">Version 0.10.1 for Android, in public beta</p>
-          <p class="lead intro">
-            Forecasts from five different weather models and official warnings for Canada and Europe,
-            together with the exact beginning and end of golden hour, blue hour and complete darkness
-            for any location you choose. It never requests permission to know where you are.
-          </p>
-          <ul class="actions">
-          <li><a href="https://play.google.com/store/apps/details?id=com.weatherapp.libre">Get it on Google Play</a></li>
-          <li><a href="weatherapp.html">About WeatherAPP</a></li>
-        </ul>
+    <section class="win" id="w-weather" style="--w:720px" aria-labelledby="t-weather">
+      <header><h2 id="t-weather">WeatherAPP Libre</h2><div><button type="button" class="grow" aria-label="Maximise WeatherAPP Libre">&#9633;</button><button type="button" class="shut" aria-label="Close WeatherAPP Libre">&times;</button></div></header>
+      <div class="body">
+        <div class="needs-js skybox">
+          <div class="row apart"><div><p class="clock" id="sky-time">--:--</p><p id="sky-say" class="soft">Regina, Saskatchewan</p></div><div class="row"><button type="button" class="btn" id="sky-now">Now</button><button type="button" class="btn go" id="sky-play">Play a day</button></div></div>
+          <div class="day" aria-hidden="true"></div>
+          <input type="range" id="sky-slide" min="0" max="1439" step="1" aria-label="Time of day on the wallpaper">
+          <p class="soft">This slider moves the Sun and the Moon on the wallpaper, where they stand over Regina today. It is a sketch. The app does it properly, for any place.</p>
         </div>
-        <div class="phones-three">
-          <img src="images/screens/current.webp" width="540" height="1171" loading="lazy" alt="Regina: the current weather with wind, air quality, sunrise, sunset and moon phase">
-          <img src="images/screens/natural-light.webp" width="540" height="1171" loading="lazy" alt="Regina: every phase of natural light of the day">
-          <img src="images/screens/hourly.webp" width="540" height="1171" loading="lazy" alt="Tofino: heavy rain hour by hour, with amounts and chances">
+        <div class="tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="w-t0" aria-controls="w-p0" aria-selected="true">About</button><button type="button" role="tab" id="w-t1" aria-controls="w-p1" aria-selected="false">New</button><button type="button" role="tab" id="w-t2" aria-controls="w-p2" aria-selected="false">Accuracy</button><button type="button" role="tab" id="w-t3" aria-controls="w-p3" aria-selected="false">Privacy</button><button type="button" role="tab" id="w-t4" aria-controls="w-p4" aria-selected="false">Facts</button></div>
+        <div class="pane" role="tabpanel" id="w-p0" aria-labelledby="w-t0">
+          <p class="lead">A planner for photographers, stargazers, anglers, hunters and everybody else who needs to know considerably more about an evening than its temperature.</p>
+          <div class="pics" tabindex="0" role="group" aria-label="Screens of the app"><figure><img src="images/screens/warning.webp" width="540" height="1171" loading="lazy" alt="Churchill: a blizzard warning above the current weather"><figcaption>Official warnings</figcaption></figure><figure><img src="images/screens/current.webp" width="540" height="1171" loading="lazy" alt="Regina: the current weather"><figcaption>Now</figcaption></figure><figure><img src="images/screens/hourly.webp" width="540" height="1171" loading="lazy" alt="Tofino: heavy rain hour by hour"><figcaption>The next 36 hours</figcaption></figure><figure><img src="images/screens/seven-day.webp" width="540" height="1171" loading="lazy" alt="Sydney: the next seven days"><figcaption>The week</figcaption></figure><figure><img src="images/screens/natural-light.webp" width="540" height="1171" loading="lazy" alt="Regina: every phase of natural light"><figcaption>Natural light</figcaption></figure><figure><img src="images/screens/dark-sky.webp" width="540" height="1171" loading="lazy" alt="Saskatoon: the hours of true darkness"><figcaption>True dark sky</figcaption></figure><figure><img src="images/screens/night-visibility.webp" width="540" height="1171" loading="lazy" alt="Whitehorse: how bright the night will be"><figcaption>Night visibility</figcaption></figure><figure><img src="images/screens/lunar-calendar.webp" width="540" height="1171" loading="lazy" alt="Regina: the lunar calendar"><figcaption>Lunar calendar</figcaption></figure><figure><img src="images/screens/solunar.webp" width="540" height="1171" loading="lazy" alt="Halifax: solunar activity"><figcaption>Solunar activity</figcaption></figure></div>
+          <div class="row"><a class="btn go" href="https://play.google.com/store/apps/details?id=com.weatherapp.libre">Get it on Google Play</a><a class="btn" href="https://www.weatherapplibre.ca/">weatherapplibre.ca</a><a class="btn" href="https://github.com/adamjeremy-sk/WeatherAPP">Source code</a></div>
+          <p>You choose among five forecast models, GEM, GFS, GEFS, ECMWF and CMA-GFS. Golden hour, blue hour, the phases of the Moon and the hours of true darkness are calculated on your own phone, and the interface is available in English and French.</p>
+          <p>Official warnings come from Environment Canada and, through MeteoAlarm, from the national weather services of Europe. They are optional, and the app never generates a warning of its own from a forecast.</p>
+        </div>
+        <div class="pane" role="tabpanel" id="w-p1" aria-labelledby="w-t1">
+          <h3>New in 0.10</h3>
+          <ul>
+            <li>European weather warnings now arrive as intended, and Canadian ones appear in French on a French phone.</li>
+            <li>Several warnings at once can each be read in full, and an expired one disappears on time even without a network.</li>
+            <li>The hourly forecast displays the correct hours for places in other time zones.</li>
+            <li>Air quality has been added to the main page, which now displays the weather of the present moment.</li>
+            <li>Widgets follow the light or dark setting of the phone and keep their forecast after an update.</li>
+            <li>The manual and the other information pages can be opened without a network.</li>
+          </ul>
+          <h3>Planned, without dates yet</h3>
+          <ul><li>Meteor showers, with a score for every night</li><li>An aurora forecast from the activity that NOAA publishes</li><li>Official warnings for the United States, and possibly Australia</li><li>Themes and forecast sources that anybody can contribute</li></ul>
+        </div>
+        <div class="pane" role="tabpanel" id="w-p2" aria-labelledby="w-t2">
+          <p>The positions of the Sun and Moon are calculated with the methods of Jean Meeus's <cite>Astronomical Algorithms</cite>, and before every release automatic tests compare them with the tables of the observatories.</p>
+          <table><thead><tr><th scope="col">Compared</th><th scope="col">With</th><th scope="col">Largest difference</th></tr></thead><tbody>
+            <tr><td>56 sunrises and sunsets</td><td>U.S. Naval Observatory</td><td>31 seconds</td></tr>
+            <tr><td>53 moonrises and moonsets</td><td>U.S. Naval Observatory</td><td>29 seconds</td></tr>
+            <tr><td>100 moon phases</td><td>U.S. Naval Observatory</td><td>45 seconds</td></tr>
+            <tr><td>Eclipse times</td><td>NASA</td><td>72 seconds</td></tr>
+          </tbody></table>
+        </div>
+        <div class="pane" role="tabpanel" id="w-p3" aria-labelledby="w-t3">
+          <p>You select every place by its name, so the app never requests the location of your phone. It contains no advertising, accounts or analytics.</p>
+          <table><thead><tr><th scope="col">Who</th><th scope="col">What they receive</th></tr></thead><tbody>
+            <tr><td>Open-Meteo</td><td>The coordinates of the places you picked, and the names you search for</td></tr>
+            <tr><td>Environment Canada</td><td>Which region's warnings are downloaded, only with alerts on</td></tr>
+            <tr><td>MeteoGate and MeteoAlarm</td><td>The country and which warnings are downloaded, only with alerts on and a place in Europe</td></tr>
+            <tr><td>Me</td><td>Nothing</td></tr>
+          </tbody></table>
+          <p><a href="https://www.weatherapplibre.ca/privacypolicy.html">The privacy policy</a></p>
+        </div>
+        <div class="pane" role="tabpanel" id="w-p4" aria-labelledby="w-t4">
+          <table><tbody>
+            <tr><th scope="row">Version</th><td>0.10.1, December 23, 2026, public beta</td></tr>
+            <tr><th scope="row">Platform</th><td>Android 13 and later, written in Kotlin</td></tr>
+            <tr><th scope="row">Themes</th><td>Twelve, six light and six dark</td></tr>
+            <tr><th scope="row">Widgets</th><td>Three sizes</td></tr>
+            <tr><th scope="row">Tests</th><td>1,498</td></tr>
+            <tr><th scope="row">Data</th><td>Open-Meteo (CC BY 4.0), Environment and Climate Change Canada, MeteoAlarm</td></tr>
+            <tr><th scope="row">Licence</th><td>GPL-3.0</td></tr>
+          </tbody></table>
         </div>
       </div>
     </section>
-
-    <section class="section wrap" aria-labelledby="other">
-      <h2 id="other">Also on the bench</h2>
-      <ul class="shelf">
-        <li>
-          <h3><a href="https://github.com/adamjeremy-sk/pcmon">pcmon</a></h3>
-          <div>
-            <p>
-              A small window for Linux that displays the processor load, temperatures, fans, memory and
-              swap of your computer, and can also move swapped memory back into RAM. Its sensor library
-              will become part of ctxmon, the monitor for llama.cpp servers that belongs to Vermilion.
-            </p>
-            <p class="made-with">Written in C with GTK 4</p>
-          </div>
-        </li>
-        <li>
-          <h3><a href="https://github.com/adamjeremy-sk/tranes">tranes</a></h3>
-          <div>
-            <p>
-              An NES emulator designed to reproduce the original console cycle by cycle, including its
-              peculiar behaviours. The architecture and the roadmap are already published, although the programming itself has
-              not started.
-            </p>
-            <p class="made-with">To be written in Fortran</p>
-          </div>
-        </li>
-        <li>
-          <h3><a href="https://github.com/adamjeremy-sk/gate-protocol">Gate Protocol</a></h3>
-          <div>
-            <p>
-              The method behind these projects, in which I decide what gets built, Claude plans every
-              step and audits the result, and either a local model or a Claude subagent writes the code.
-              No additional step begins until the previous one has passed its audit.
-            </p>
-            <p class="made-with">Documents and templates for any project</p>
-          </div>
-        </li>
-      </ul>
+    <section class="win" id="w-pcmon" style="--w:480px" aria-labelledby="t-pcmon">
+      <header><h2 id="t-pcmon">pcmon</h2><div><button type="button" class="grow" aria-label="Maximise pcmon">&#9633;</button><button type="button" class="shut" aria-label="Close pcmon">&times;</button></div></header>
+      <div class="body">
+        <canvas id="fps" class="needs-js" role="img" aria-label="Frames per second of this page"></canvas>
+        <table class="needs-js"><tbody><tr><th scope="row">This page</th><td id="m-fps">measuring</td></tr><tr><th scope="row">Windows open</th><td id="m-win"></td></tr><tr><th scope="row">Your processor</th><td id="m-cpu"></td></tr><tr><th scope="row">Here for</th><td id="m-up"></td></tr></tbody></table>
+        <p>This window can only measure itself. The real pcmon is a small GTK 4 program, written in C, that displays the load, temperatures, fans, memory and swap of a whole Linux PC, and can move swapped memory back into RAM.</p>
+        <p>Its sensor library will become part of ctxmon, the monitor for llama.cpp servers that belongs to Vermilion.</p>
+        <p><a class="btn" href="https://github.com/adamjeremy-sk/pcmon">Source code</a></p>
+      </div>
+    </section>
+    <section class="win" id="w-tranes" style="--w:560px" aria-labelledby="t-tranes">
+      <header><h2 id="t-tranes">tranes</h2><div><button type="button" class="grow" aria-label="Maximise tranes">&#9633;</button><button type="button" class="shut" aria-label="Close tranes">&times;</button></div></header>
+      <div class="body">
+        <div class="screen needs-js"><canvas id="game" width="256" height="144" tabindex="0" role="img" aria-label="A small game: a gopher jumps over hay bales. Press Space or tap to jump."></canvas></div>
+        <p>tranes will be an NES emulator in Fortran that reproduces the original console cycle by cycle, odd behaviours included. There is a design and a roadmap, but no code yet, so in the meantime here is a gopher.</p>
+        <p><a class="btn" href="https://github.com/adamjeremy-sk/tranes">Design and roadmap</a></p>
+      </div>
+    </section>
+    <section class="win" id="w-gate" style="--w:520px" aria-labelledby="t-gate">
+      <header><h2 id="t-gate">Gate Protocol</h2><div><button type="button" class="grow" aria-label="Maximise Gate Protocol">&#9633;</button><button type="button" class="shut" aria-label="Close Gate Protocol">&times;</button></div></header>
+      <div class="body">
+        <p>This is how my projects get built: in small steps, and no step begins until the previous one has passed. Try one.</p>
+        <ol class="gates" id="gates"><li><span>I plan the step with Claude</span><em></em></li><li><span>A local model or a Claude subagent writes the code</span><em></em></li><li><span>Claude audits it against its tests</span><em></em></li><li><span>I build it on my own machine</span><em></em></li></ol>
+        <div class="row needs-js"><button type="button" class="btn go" id="gate-go">Next</button><span id="gate-say" class="soft" aria-live="polite">Nothing has started yet.</span></div>
+        <p><a class="btn" href="https://github.com/adamjeremy-sk/gate-protocol">The protocol on GitHub</a></p>
+      </div>
+    </section>
+    <section class="win" id="w-contact" style="--w:560px" aria-labelledby="t-contact">
+      <header><h2 id="t-contact">Contact</h2><div><button type="button" class="grow" aria-label="Maximise Contact">&#9633;</button><button type="button" class="shut" aria-label="Close Contact">&times;</button></div></header>
+      <div class="body">
+        <form id="mail" action="mailto:adamhainstock@tutamail.com" method="post" enctype="text/plain">
+          <label>Name <input type="text" id="m-name" name="name" required autocomplete="name"></label>
+          <label>Subject <input type="text" id="m-subject" name="subject" required></label>
+          <label>Message <textarea id="m-text" name="body" required></textarea></label>
+          <div class="row"><button type="submit" class="btn go">Send</button><span class="soft">Opens your email program with the message ready.</span></div>
+        </form>
+        <p>Or write to me directly at <a href="mailto:adamhainstock@tutamail.com">adamhainstock@tutamail.com</a>.</p>
+        <div class="row"><a class="btn" href="https://github.com/adamjeremy-sk">GitHub</a><a class="btn" href="https://ko-fi.com/adamjeremy">Ko-fi</a></div>
+      </div>
+    </section>
+    <section class="win" id="w-looks" style="--w:520px" aria-labelledby="t-looks">
+      <header><h2 id="t-looks">Looks</h2><div><button type="button" class="grow" aria-label="Maximise Looks">&#9633;</button><button type="button" class="shut" aria-label="Close Looks">&times;</button></div></header>
+      <div class="body">
+        <p>I could not decide on one design, so now you can.</p>
+        <div class="looks" role="group" aria-label="Look"><button type="button" class="btn" aria-pressed="false" data-look-is="gtk"><svg viewBox="0 0 90 60" aria-hidden="true"><rect x="1" y="1" width="88" height="58" rx="9" fill="#353535" stroke="#111"/><path d="M1 16h88" stroke="#111"/><circle cx="80" cy="9" r="4" fill="#777"/><rect x="9" y="25" width="40" height="5" rx="2" fill="#bbb"/><rect x="9" y="42" width="26" height="10" rx="4" fill="#cf3a24"/></svg>GTK</button><button type="button" class="btn" aria-pressed="false" data-look-is="classic"><svg viewBox="0 0 90 60" aria-hidden="true"><rect width="90" height="60" fill="#d4d0c8"/><path d="M0 60V0h90" fill="none" stroke="#fff" stroke-width="3"/><path d="M90 0v60H0" fill="none" stroke="#505050" stroke-width="3"/><rect x="4" y="4" width="82" height="12" fill="#a83420"/><rect x="75" y="6" width="9" height="8" fill="#d4d0c8"/><rect x="9" y="25" width="40" height="5" fill="#444"/><rect x="9" y="41" width="26" height="12" fill="#d4d0c8" stroke="#505050"/></svg>Classic</button><button type="button" class="btn" aria-pressed="false" data-look-is="terminal"><svg viewBox="0 0 90 60" aria-hidden="true"><rect width="90" height="60" fill="#15161b"/><rect x="4.500" y="7.500" width="81" height="48" fill="none" stroke="#8a93a8"/><rect x="12" y="4" width="26" height="7" fill="#f0705f"/><path d="M12 22l5 4-5 4M22 31h10" fill="none" stroke="#f0705f" stroke-width="2"/><rect x="12" y="40" width="44" height="4" fill="#bbb"/></svg>Terminal</button></div>
+        <div class="row" role="group" aria-label="Light or dark"><button type="button" class="btn" aria-pressed="false" data-mode-is="system">Like my system</button><button type="button" class="btn" aria-pressed="false" data-mode-is="light">Light</button><button type="button" class="btn" aria-pressed="false" data-mode-is="dark">Dark</button><button type="button" class="btn" aria-pressed="false" data-mode-is="sky">Follow the Sun</button></div>
+        <p class="soft">Vermilion Editor has the same choice between a GTK and a classic look, so this follows it.</p>
+      </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>&copy; 2026 Adam Jeremy</p>
-      <ul>
-        <li><a href="https://github.com/adamjeremy-sk">GitHub</a></li>
-        <li><a href="https://ko-fi.com/adamjeremy">Ko-fi</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </div>
-  </footer>
+  <nav class="dock" aria-label="Programs"><button type="button" data-app="terminal"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#24262c"/><path d="M11 15l9 9-9 9" fill="none" stroke="#f0705f" stroke-width="4"/><path d="M25 34h12" stroke="#fff" stroke-width="4"/></svg></span>Terminal</button><button type="button" data-app="vermilion"><span class="ic"><img src="images/vermilion-icon.svg" alt="" width="46" height="46"></span>Vermilion</button><button type="button" data-app="weather"><span class="ic"><img src="images/weatherapp-logo.png" alt="" width="46" height="46" class="disc"></span>WeatherAPP</button><button type="button" data-app="pcmon"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#1f5f4a"/><path d="M9 38V26h6v12zM18 38V14h6v24zM27 38V21h6v17zM36 38V10h4v28z" fill="#9ff0c8"/></svg></span>pcmon</button><button type="button" data-app="tranes"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#5b4a8a"/><path d="M8 18h32v15H8z" fill="#e6e2f2"/><path d="M13 24h9v3h-9zM16 21h3v9h-3z" fill="#2b2440"/><circle cx="29" cy="28" r="2.6" fill="#cf3a24"/><circle cx="35" cy="25" r="2.6" fill="#cf3a24"/></svg></span>tranes</button><button type="button" data-app="gate"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#e8b13a"/><path d="M9 14h6v26H9z" fill="#3a2c10"/><path d="M13 22l28-9 1.6 5-28 9z" fill="#fff"/><path d="M21 19.500l5-1.600 1.600 5-5 1.600zM31 16.300l5-1.600 1.600 5-5 1.600z" fill="#cf3a24"/></svg></span>Gates</button><button type="button" data-app="contact"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#2a63b0"/><path d="M8 14h32v21H8z" fill="#fff"/><path d="M8 14l16 12 16-12" fill="none" stroke="#2a63b0" stroke-width="3"/></svg></span>Contact</button><button type="button" data-app="looks"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#6b6f78"/><path d="M8 15h32M8 24h32M8 33h32" stroke="#fff" stroke-width="3"/><circle cx="17" cy="15" r="5" fill="#f0705f"/><circle cx="31" cy="24" r="5" fill="#f0705f"/><circle cx="21" cy="33" r="5" fill="#f0705f"/></svg></span>Looks</button></nav>
+  <script src="sky.js?v=20261224d"></script>
+  <script src="desk.js?v=20261224d"></script>
 <!-- Default Statcounter code for Personal Website
 https://www.adamjeremy-sk.com -->
 <script>
@@ -174,5 +324,6 @@ src="https://c.statcounter.com/13365645/0/a5c8e5a6/1/"
 alt="Web Analytics"
 referrerpolicy="no-referrer-when-downgrade"></a></div></noscript>
 <!-- End of Statcounter Code -->
+
 </body>
 </html>
