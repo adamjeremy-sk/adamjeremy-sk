@@ -6,7 +6,7 @@ I build software for the satisfaction of building it, and I tend to choose proje
 
 ## What I'm working on
 
-- [Vermilion Editor](https://github.com/adamjeremy-sk/Vermilion-Editor) is a native text and source-code editor for Linux, written in C++17 directly on GTK 4, with no Electron, no telemetry and no account. It starts in about 0.2 seconds, recovers your work after a crash, compares a document with its file on disk and speaks seven languages. Version 0.9.0 is a beta, with almost everything that 1.0.0 needs. More at [vermilioneditor.org](https://www.vermilioneditor.org/).
+- [Vermilion Editor](https://github.com/adamjeremy-sk/Vermilion-Editor) is a native text and source-code editor for Linux, written in C++17 directly on GTK 4, with no Electron, no telemetry and no account. It starts in about 0.2 seconds, recovers your work after a crash, compares a document with its file on disk and speaks seven languages. Version 0.9.1 is a beta, with almost everything that 1.0.0 needs. More at [vermilioneditor.org](https://www.vermilioneditor.org/).
 
 - [WeatherAPP Libre](https://github.com/adamjeremy-sk/WeatherAPP) is an Android planner for photographers, anglers, hunters and stargazers, combining five forecast models with natural-light and sky-almanac pages and with official alerts from Environment Canada and MeteoAlarm. It never asks for your location, and it is in public beta on [Google Play](https://play.google.com/store/apps/details?id=com.weatherapp.libre), with its home at [weatherapplibre.ca](https://www.weatherapplibre.ca/).
 

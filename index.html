@@ -65,7 +65,7 @@
         <div class="pane" role="tabpanel" id="v-p0" aria-labelledby="v-t0">
           <p class="lead">Vermilion is what happens when someone gets sufficiently annoyed with modern text-editor interfaces, knows exactly what they would rather use, and enjoys engineering enough to build the whole damn thing themselves.</p>
           <img class="shot" data-shot="editor" src="images/editor-dark.webp" width="902" height="615" alt="Vermilion Editor with three tabs and a C++ file open">
-          <div class="row"><a class="btn go" href="https://github.com/adamjeremy-sk/Vermilion-Editor/releases">Download 0.9.0</a><a class="btn" href="https://www.vermilioneditor.org/">vermilioneditor.org</a><a class="btn" href="https://github.com/adamjeremy-sk/Vermilion-Editor">Source code</a></div>
+          <div class="row"><a class="btn go" href="https://github.com/adamjeremy-sk/Vermilion-Editor/releases">Download 0.9.1</a><a class="btn" href="https://www.vermilioneditor.org/">vermilioneditor.org</a><a class="btn" href="https://github.com/adamjeremy-sk/Vermilion-Editor">Source code</a></div>
           <p>Vermilion is a small text and code editor for Linux with real menus, the way they used to be. There is no account, and it never reports on you.</p>
           <ul>
             <li>What it can do is in the menus, by name, with the shortcut beside it. F1 opens the manual.</li>
@@ -77,6 +77,12 @@
         </div>
         <div class="pane" role="tabpanel" id="v-p1" aria-labelledby="v-t1">
           <img class="shot" data-shot="compare" src="images/compare-dark.webp" width="1082" height="615" alt="The Compare window, with the differences between two versions coloured">
+          <h3>New in 0.9.1</h3>
+          <ul>
+            <li>56 bugs are fixed, found by a round of tests that tried to break 0.9.0.</li>
+            <li>You can go on typing while a file is being saved.</li>
+            <li>Replace All understands patterns such as <code>^</code> and <code>$</code>, so one replacement can quote every line.</li>
+          </ul>
           <h3>New in 0.9.0</h3>
           <ul>
             <li>A rounded look in the style of GTK 4 is now the default, and the classic look remains in Settings. This website has both as well: try <button type="button" class="as-link" data-run="open looks">Looks</button>.</li>
@@ -90,7 +96,7 @@
           </ul>
         </div>
         <div class="pane" role="tabpanel" id="v-p2" aria-labelledby="v-t2">
-          <p>Version 0.9.0 has almost everything that 1.0.0 needs. This is what remains:</p>
+          <p>Version 0.9.1 has almost everything that 1.0.0 needs. This is what remains:</p>
           <ul>
             <li>A word count</li>
             <li>Single files encrypted with a password</li>
@@ -104,7 +110,7 @@
           <div class="scroll">        <table class="compare">
 <thead><tr><td></td><th scope="col" class="ours">Vermilion</th><th scope="col">GNOME Text Editor</th><th scope="col">Mousepad</th><th scope="col">KWrite</th><th scope="col">gedit</th></tr></thead>
 <tbody>
-<tr><th scope="row">Latest release</th><td class="ours">0.9.0 (2026-12-24)</td><td>51.0 (2026-09-14)</td><td>0.7.1 (2026-12-22)</td><td>26.12.0 (2026-12-10)</td><td>51.1 (2026-11-23)</td></tr>
+<tr><th scope="row">Latest release</th><td class="ours">0.9.1 (2026-12-25)</td><td>51.0 (2026-09-14)</td><td>0.7.1 (2026-12-22)</td><td>26.12.0 (2026-12-10)</td><td>51.1 (2026-11-23)</td></tr>
 <tr><th scope="row">Stage</th><td class="ours">Beta</td><td>Stable</td><td>Stable</td><td>Stable</td><td>Stable</td></tr>
 <tr><th scope="row">Homepage</th><td class="ours"><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></td><td><a href="https://apps.gnome.org/TextEditor/">apps.gnome.org</a></td><td><a href="https://docs.xfce.org/apps/mousepad/start">docs.xfce.org</a></td><td><a href="https://apps.kde.org/kwrite/">apps.kde.org</a></td><td><a href="https://gedit-text-editor.org/">gedit-text-editor.org</a></td></tr>
 <tr><th scope="row">Project page</th><td class="ours"><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">GitHub</a></td><td><a href="https://gitlab.gnome.org/GNOME/gnome-text-editor">GNOME GitLab</a></td><td><a href="https://gitlab.xfce.org/apps/mousepad">Xfce GitLab</a></td><td><a href="https://invent.kde.org/utilities/kate">KDE Invent</a></td><td><a href="https://gitlab.gnome.org/World/gedit/gedit">GNOME GitLab</a></td></tr>
@@ -145,11 +151,11 @@
         </div>
         <div class="pane" role="tabpanel" id="v-p4" aria-labelledby="v-t4">
           <table><tbody>
-            <tr><th scope="row">Version</th><td>0.9.0, December 24, 2026, beta</td></tr>
+            <tr><th scope="row">Version</th><td>0.9.1, December 25, 2026, beta</td></tr>
             <tr><th scope="row">Install</th><td>PPA for Ubuntu 24.04, 26.04 and 26.10, or a .tar.gz with an installer</td></tr>
             <tr><th scope="row">Checking</th><td>Signed checksums and GitHub attestations</td></tr>
-            <tr><th scope="row">Code</th><td>About 49,000 lines of C++17, without the tests</td></tr>
-            <tr><th scope="row">Tests</th><td>3,095</td></tr>
+            <tr><th scope="row">Code</th><td>About 52,000 lines of C++17, without the tests</td></tr>
+            <tr><th scope="row">Tests</th><td>3,204</td></tr>
             <tr><th scope="row">Platform</th><td>Linux, under Wayland or X11</td></tr>
             <tr><th scope="row">Languages</th><td>English and six others, with the manual in English</td></tr>
             <tr><th scope="row">Licence</th><td>GPL-3.0-or-later</td></tr>
@@ -280,7 +286,7 @@
   </main>
   <nav class="dock" aria-label="Programs"><button type="button" data-app="terminal"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#24262c"/><path d="M11 15l9 9-9 9" fill="none" stroke="#f0705f" stroke-width="4"/><path d="M25 34h12" stroke="#fff" stroke-width="4"/></svg></span>Terminal</button><button type="button" data-app="vermilion"><span class="ic"><img src="images/vermilion-icon.svg" alt="" width="46" height="46"></span>Vermilion</button><button type="button" data-app="weather"><span class="ic"><img src="images/weatherapp-logo.png" alt="" width="46" height="46" class="disc"></span>WeatherAPP</button><button type="button" data-app="pcmon"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#1f5f4a"/><path d="M9 38V26h6v12zM18 38V14h6v24zM27 38V21h6v17zM36 38V10h4v28z" fill="#9ff0c8"/></svg></span>pcmon</button><button type="button" data-app="tranes"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#5b4a8a"/><path d="M8 18h32v15H8z" fill="#e6e2f2"/><path d="M13 24h9v3h-9zM16 21h3v9h-3z" fill="#2b2440"/><circle cx="29" cy="28" r="2.6" fill="#cf3a24"/><circle cx="35" cy="25" r="2.6" fill="#cf3a24"/></svg></span>tranes</button><button type="button" data-app="gate"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#e8b13a"/><path d="M9 14h6v26H9z" fill="#3a2c10"/><path d="M13 22l28-9 1.6 5-28 9z" fill="#fff"/><path d="M21 19.500l5-1.600 1.600 5-5 1.600zM31 16.300l5-1.600 1.600 5-5 1.600z" fill="#cf3a24"/></svg></span>Gates</button><button type="button" data-app="guides"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#8a4a2b"/><path d="M24 15c-4-3-9-4-15-4v24c6 0 11 1 15 4 4-3 9-4 15-4V11c-6 0-11 1-15 4z" fill="#fff"/><path d="M24 15v24" stroke="#8a4a2b" stroke-width="2.500"/><path d="M13 18c3 0 5 .5 7 1.500M13 24c3 0 5 .5 7 1.500M35 18c-3 0-5 .5-7 1.500M35 24c-3 0-5 .5-7 1.500" fill="none" stroke="#c9a28e" stroke-width="2"/></svg></span>Guides</button><button type="button" data-app="contact"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#2a63b0"/><path d="M8 14h32v21H8z" fill="#fff"/><path d="M8 14l16 12 16-12" fill="none" stroke="#2a63b0" stroke-width="3"/></svg></span>Contact</button><button type="button" data-app="looks"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#6b6f78"/><path d="M8 15h32M8 24h32M8 33h32" stroke="#fff" stroke-width="3"/><circle cx="17" cy="15" r="5" fill="#f0705f"/><circle cx="31" cy="24" r="5" fill="#f0705f"/><circle cx="21" cy="33" r="5" fill="#f0705f"/></svg></span>Looks</button></nav>
   <script src="sky.js?v=20261224h"></script>
-  <script src="desk.js?v=20261224h"></script>
+  <script src="desk.js?v=20261225a"></script>
 <!-- Default Statcounter code for Personal Website
 https://www.adamjeremy-sk.com -->
 <script>
