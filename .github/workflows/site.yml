@@ -1,5 +1,5 @@
-# Checks the site on every push and pull request, and publishes it to GitHub Pages from main
-# once the checks pass. "Run workflow" on the Actions tab starts it by hand.
+# Builds the site, checks it on every push and pull request, and publishes it to GitHub Pages
+# from main once the checks pass. "Run workflow" on the Actions tab starts it by hand.
 name: Site
 
 on:
@@ -17,27 +17,38 @@ concurrency:
 
 jobs:
   check:
-    name: Check HTML and links
+    name: Build, check HTML and links
     runs-on: ubuntu-latest
     steps:
       - name: Check out
         uses: actions/checkout@v6
 
+      - name: Install the Markdown converter
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-markdown-it
+
+      - name: Build the site
+        run: /usr/bin/python3 tools/build_site.py _site
+
       - name: Validate the HTML
-        run: npx --yes html-validate@11 *.html
+        run: npx --yes html-validate@11 '_site/**/*.html'
 
       - name: Check the links inside the site
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --include-fragments --no-progress '*.html'
+          args: --offline --index-files index.html --include-fragments --no-progress '_site/**/*.html'
           fail: true
 
       - name: Check the links to other sites (a warning only)
         uses: lycheeverse/lychee-action@v2
         continue-on-error: true
         with:
-          args: --no-progress --max-retries 3 --timeout 30 --accept '200..=299,429' '*.html'
+          args: --no-progress --max-retries 3 --timeout 30 --accept '200..=299,429' '_site/**/*.html'
           fail: true
+
+      - name: Keep the built site for publishing
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
 
   deploy:
     name: Publish to GitHub Pages
@@ -52,21 +63,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out
-        uses: actions/checkout@v6
-
-      - name: Collect the site's files
-        run: |
-          mkdir _site
-          cp -r *.html *.css *.js favicon.svg CNAME robots.txt sitemap.xml fonts images _site/
-
       - name: Set up Pages
         uses: actions/configure-pages@v5
-
-      - name: Upload the site
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: _site
 
       - name: Publish
         id: deployment

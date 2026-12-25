@@ -7,7 +7,7 @@
 
   /* ---- Windows ---- */
   const wins = Object.fromEntries(all(".win").map(w => [w.id.slice(2), w])), placed = {}, onopen = {}, onclose = {};
-  const spots = { terminal: [0.03, 0.31], vermilion: [0.2, 0.09], weather: [0.3, 0.13], pcmon: [0.58, 0.1], tranes: [0.36, 0.16], gate: [0.42, 0.12], contact: [0.34, 0.12], looks: [0.4, 0.2] };
+  const spots = { terminal: [0.03, 0.31], vermilion: [0.2, 0.09], weather: [0.3, 0.13], pcmon: [0.58, 0.1], tranes: [0.36, 0.16], gate: [0.42, 0.12], guides: [0.32, 0.1], contact: [0.34, 0.12], looks: [0.4, 0.2] };
   let z = 20;
   const isOpen = id => !wins[id].hidden, openOnes = () => Object.keys(wins).filter(isOpen);
   function front(id) {
@@ -104,14 +104,14 @@
 
   /* ---- Terminal ---- */
   const out = $("out"), cmd = $("cmd"), past = []; let at = 0;
-  const names = { vermilion: "vermilion", "vermilion-editor": "vermilion", weatherapp: "weather", weather: "weather", "weatherapp-libre": "weather", pcmon: "pcmon", tranes: "tranes", "gate-protocol": "gate", gate: "gate", gates: "gate", contact: "contact", looks: "looks", settings: "looks", terminal: "terminal" };
+  const names = { vermilion: "vermilion", "vermilion-editor": "vermilion", weatherapp: "weather", weather: "weather", "weatherapp-libre": "weather", pcmon: "pcmon", tranes: "tranes", "gate-protocol": "gate", gate: "gate", gates: "gate", guides: "guides", contact: "contact", looks: "looks", settings: "looks", terminal: "terminal" };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const say = (t = "") => out.append(el("p", "", t || "\u00a0"));
   function link(text, run, about) { const d = el("div", "in"), b = el("button", "as-link", text); b.type = "button"; b.addEventListener("click", () => run.startsWith("https:") ? go(run) : exec(run)); d.append(b, el("span", "", about)); out.append(d); }
   function go(url) { const a = el("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); }
-  const PROJECTS = [["vermilion", "0.9.0   text and code editor for Linux"], ["weatherapp", "0.10.1  weather and natural light for Android"], ["pcmon", "a PC in one small window"], ["tranes", "an NES emulator, in planning"], ["gate-protocol", "how it all gets built"]];
+  const PROJECTS = [["vermilion", "0.9.0   text and code editor for Linux"], ["weatherapp", "0.10.1  weather and natural light for Android"], ["pcmon", "a PC in one small window"], ["tranes", "an NES emulator, in planning"], ["gate-protocol", "how it all gets built"], ["guides", "permissions, symbolic links and race conditions"]];
   const DO = {
-    help: () => [["ls", "list the projects"], ["open vermilion", "open one of them"], ["about", "who is this"], ["log", "the latest releases"], ["look classic", "gtk, classic or terminal"], ["light", "or dark, or system"], ["sky 17:00", "move the Sun, or: sky now"], ["day", "a whole day in 24 seconds"], ["play", "jump the bales"], ["contact", "write to me"], ["clear", "start over"]].forEach(([c, d]) => link(c, c, d)),
+    help: () => [["ls", "list the projects"], ["open vermilion", "open one of them"], ["about", "who is this"], ["log", "the latest releases"], ["look classic", "gtk, classic or terminal"], ["light", "or dark, or system"], ["sky 17:00", "move the Sun, or: sky now"], ["day", "a whole day in 24 seconds"], ["play", "jump the bales"], ["man symlinks", "read a guide, or: man permissions, man races"], ["contact", "write to me"], ["clear", "start over"]].forEach(([c, d]) => link(c, c, d)),
     ls: () => PROJECTS.forEach(([n, d]) => link(n, "open " + n, d)),
     open: a => { const id = names[a]; if (!id) return say(a ? `There is no program called ${a}. Try: ls` : "Open what? Try: ls"); open(id); },
     about: () => say("Adam Jeremy, Saskatchewan.\nI write open source software. You should own what you buy.\nSlava Ukraini."),
@@ -128,7 +128,7 @@
     sudo: () => say("You are not in the sudoers file. The gopher has been told."), rm: () => say("No. You should own what you buy, and this one is mine."),
     gopher: () => { say("    __\n   (o )>   standing upright,\n   /| |    watching you\n  (_|_|)~"); }, make: () => say("make: Nothing to be done for 'all'. Except version 1.0.")
   };
-  Object.assign(DO, { cat: () => DO.about(), man: () => DO.help(), dir: () => DO.ls(), theme: DO.look, quit: DO.exit, git: () => DO.log(), releases: DO.log });
+  Object.assign(DO, { cat: () => DO.about(), man: a => { if (/^(permissions|symlinks|races)$/.test(a)) location.href = `guides/${a}/`; else if (a) say(`No manual entry for ${a}. Try: guides`); else open("guides"); }, guides: () => open("guides"), dir: () => DO.ls(), theme: DO.look, quit: DO.exit, git: () => DO.log(), releases: DO.log });
   function exec(line) {
     line = line.trim(); if (!line) return; past.push(line); at = past.length;
     const p = el("p", "cmd"); p.append(el("b", "", "~ $ "), line); out.append(p);

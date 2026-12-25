@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-look="gtk" data-scheme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | Adam Jeremy</title>
+<meta name="description" content="{{about}}">
+<meta name="theme-color" content="#0057b7">
+<link rel="canonical" href="{{url}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{about}}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://adamjeremy-sk.ca/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{up}}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{up}}fonts/FantasqueSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{up}}desk.css?v=20261224f">
+<link rel="stylesheet" href="{{up}}guide.css?v=20261224f">
+<script src="{{up}}guide.js?v=20261224f"></script>
+</head>
+<body class="reading">
+  <canvas class="wall" id="sky" aria-hidden="true"></canvas>
+  <canvas class="wall" id="land" aria-hidden="true"></canvas>
+  <div class="bar"><a href="{{up}}">Adam Jeremy</a><button type="button" id="bar-look">Look: GTK</button></div>
+  <main class="win front page">
+    <header><a class="back" href="{{up}}guides/" aria-label="All guides">&#8249;</a><p class="name">{{name}}</p><div><a class="shut" href="{{up}}" aria-label="Close, back to the desktop">&times;</a></div></header>
+    {{tabs}}
+    <div class="body">
+      {{contents}}
+      <article>
+{{body}}
+      </article>
+    </div>
+    <footer><div class="row">{{after}}</div><p class="soft">Found a mistake? <a href="{{up}}#w-contact">Write to me</a>.</p></footer>
+  </main>
+  <script src="{{up}}sky.js?v=20261224f"></script>
+  <script>dressGuide()</script>
+</body>
+</html>

@@ -25,5 +25,6 @@ Bug reports, questions and ideas are welcome as issues on any of the projects.
 ## Elsewhere
 
 - Website: [adamjeremy-sk.ca](https://adamjeremy-sk.ca/)
+- [Linux guides](https://adamjeremy-sk.ca/guides/) to file permissions, symbolic links and race conditions
 - Support the work: [Ko-fi](https://ko-fi.com/adamjeremy)
 - Contact: [the form on my website](https://adamjeremy-sk.ca/contact.html)

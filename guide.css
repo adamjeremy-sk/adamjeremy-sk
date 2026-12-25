@@ -1,0 +1,73 @@
+/* The guides: a window of the desktop that is as long as its text. desk.css has the looks. */
+/* Text scrolls under the bar here, so the bar lets nothing through. */
+.reading .bar { background: #0c0e14; }
+.bar a { color: #fff; padding: 4px 8px; }
+.page.win { position: relative; width: min(1140px, calc(100vw - 64px)); max-height: none; margin: 62px auto 70px; overflow: visible; }
+.page > header, .page > header .name { cursor: default; touch-action: auto; user-select: auto; }
+.page > header { border-radius: var(--r) var(--r) 0 0; }
+.page > header a { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--btn); color: var(--ink); line-height: 1; text-decoration: none; }
+.page > header a:hover { background: var(--go); color: #fff; }
+[data-look="classic"] .page.win > header { grid-template-columns: 28px 1fr 32px; }
+[data-look="terminal"] .page.win > header { grid-template-columns: 40px 1fr 40px; }
+[data-look="terminal"] .page.win > header .name { grid-column: 2; }
+[data-look="classic"] .page > header a { width: 24px; height: 22px; border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); border-radius: 0; font-size: 13px; }
+.page .tabs { margin: 0; }
+html:not(.js) .bar, html:not(.js) .page .tabs, html:not(.js) .page > header div { display: flex; }
+html:not(.js) #bar-look { display: none; }
+html:not(.js) .page.win { margin-top: 62px; }
+.page .tabs a { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 14px; border: 1px solid transparent; border-radius: var(--r3); color: var(--ink); text-decoration: none; }
+.page .tabs a:hover { text-decoration: underline; }
+.page .tabs a[aria-current] { background: var(--pill); border-color: var(--line); font-weight: 700; }
+[data-look="terminal"] .page .tabs a[aria-current] { color: #14151a; }
+[data-look="terminal"][data-scheme="light"] .page .tabs a[aria-current] { color: #fff; }
+[data-look="classic"] .page .tabs a { border: 2px solid; border-color: var(--hi) var(--lo) transparent var(--hi); border-radius: 3px 3px 0 0; }
+
+.page .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 44px; overflow: visible; padding: 34px 40px 40px; }
+.page .body > * + * { margin-top: 0; }
+.page .body:has(.toc) { grid-template-columns: 260px minmax(0, 1fr); }
+.page article { max-width: 76ch; overflow-wrap: break-word; }
+.toc { position: sticky; top: 56px; align-self: start; max-height: calc(100vh - 76px); overflow: auto; font-size: 15.5px; line-height: 1.35; }
+.toc summary { font-weight: 700; padding: 4px 0; cursor: pointer; }
+.toc ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.toc li a { display: block; padding: 6px 0; color: var(--soft); text-decoration: none; }
+.toc li a:hover { color: var(--link); text-decoration: underline; }
+
+article > * + * { margin-top: 18px; }
+article h1 { font-size: clamp(27px, 3.4vw, 38px); line-height: 1.2; }
+article h2 { font-size: 1.5em; line-height: 1.25; margin-top: 52px; }
+article h3 { font-size: 1.18em; line-height: 1.3; margin-top: 34px; }
+article h4 { margin: 26px 0 0; }
+article :is(h1, h2, h3, h4) { scroll-margin-top: 56px; }
+article h1 + p { font-size: 1.12em; }
+article ul, article ol { padding-left: 1.6em; margin-bottom: 0; }
+article li + li { margin-top: 7px; }
+article li > :is(p, ul, ol, pre) + *, article li > :is(ul, ol, pre) { margin-top: 8px; }
+article li::marker { color: var(--hot); }
+article hr { border: 0; border-top: var(--edge); margin: 40px 0 0; }
+article blockquote { margin: 18px 0 0; padding: 2px 0 2px 18px; border-left: 4px solid var(--hot); color: var(--soft); }
+article blockquote > * + * { margin-top: 10px; }
+article :is(code, pre) { font-family: "Fantasque Sans Mono", ui-monospace, "DejaVu Sans Mono", monospace; }
+article :not(pre) > code { padding: .08em .32em; border-radius: 4px; background: rgb(128 128 128 / 20%); overflow-wrap: break-word; }
+[data-look="classic"] article :not(pre) > code { border-radius: 0; }
+article pre { margin-bottom: 0; padding: 14px 16px; overflow-x: auto; border: var(--edge); border-radius: var(--r2); background: #17181c; color: #e4e5e8; font-size: 16px; line-height: 1.42; }
+[data-scheme="light"] article pre { background: #f6f3ef; color: #2b3032; }
+article th code, article td code { white-space: nowrap; }
+article .center { text-align: center; }
+article .right { text-align: right; }
+.page footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; padding: 18px 40px 26px; border-top: var(--edge); }
+
+.guides h2 { margin: 0 0 6px; font-size: 1.25em; }
+.guides section { margin-top: 22px; }
+
+@media (max-width: 1000px) {
+  .page .body:has(.toc) { grid-template-columns: minmax(0, 1fr); }
+  .toc { position: static; max-height: none; margin-bottom: 28px; padding: 6px 14px; border: var(--edge); border-radius: var(--r2); background: var(--box); }
+}
+@media (max-width: 760px) {
+  .page.win { inset: auto !important; margin: 38px 0 0; z-index: 1; }
+  .page > header a { width: 40px; height: 40px; }
+  .page .tabs { margin: 0; }
+  .page .body { padding: 22px 18px 30px; }
+  .page footer { padding: 16px 18px 30px; }
+  article pre { font-size: 14.5px; }
+}
