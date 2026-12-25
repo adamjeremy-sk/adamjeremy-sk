@@ -47,6 +47,29 @@
       bar.addEventListener("pointermove", move); bar.addEventListener("pointerup", stop, { once: true }); bar.addEventListener("pointercancel", stop, { once: true });
     });
   }
+  /* Every window can be drawn larger or smaller by its edges and corners. */
+  for (const w of Object.values(wins)) for (const side of ["n", "s", "w", "e", "nw", "ne", "sw", "se"]) {
+    const edge = document.createElement("i"); edge.className = "edge " + side; w.append(edge);
+    edge.addEventListener("pointerdown", e => {
+      if (phone.matches || e.button) return;
+      e.preventDefault(); edge.setPointerCapture(e.pointerId);
+      const r = w.getBoundingClientRect(), x = e.clientX, y = e.clientY, fit = (v, low, high) => Math.max(low, Math.min(high, v));
+      const floor = Math.max(y, document.querySelector(".dock").getBoundingClientRect().top);
+      const move = v => {
+        const dx = fit(v.clientX, 0, innerWidth) - x, dy = fit(v.clientY, side.includes("n") ? 38 + y - r.top : 0, floor) - y;
+        if (/[we]/.test(side)) {
+          const wide = Math.max(300, side.includes("w") ? r.width - dx : r.width + dx);
+          w.style.width = wide + "px"; if (side.includes("w")) w.style.left = r.right - wide + "px";
+        }
+        if (/[ns]/.test(side)) {
+          const high = Math.max(170, side.includes("n") ? r.height - dy : r.height + dy);
+          w.style.height = high + "px"; w.style.maxHeight = "none"; w.classList.add("sized"); if (side.includes("n")) w.style.top = r.bottom - high + "px";
+        }
+      };
+      const stop = () => edge.removeEventListener("pointermove", move);
+      edge.addEventListener("pointermove", move); edge.addEventListener("pointerup", stop, { once: true }); edge.addEventListener("pointercancel", stop, { once: true });
+    });
+  }
   all("[data-app]").forEach(b => b.addEventListener("click", () => {
     const id = b.dataset.app;
     isOpen(id) && wins[id].classList.contains("front") && !phone.matches ? shut(id) : open(id);

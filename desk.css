@@ -59,13 +59,13 @@ canvas.wall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; 
 /* Windows */
 .win { position: fixed; z-index: 10; display: flex; flex-direction: column; width: min(var(--w, 640px), calc(100vw - 24px)); max-height: calc(100vh - 168px); background: var(--sheet); border: var(--edge); border-radius: var(--r); box-shadow: 0 18px 50px rgb(0 0 0 / 48%); overflow: hidden; }
 .win:not(.front) { box-shadow: 0 8px 24px rgb(0 0 0 / 34%); }
-.win.max { inset: 38px 0 0 !important; width: 100% !important; max-height: none; border-radius: 0; z-index: 850 !important; }
+.win.max { inset: 38px 0 0 !important; width: 100% !important; height: auto !important; max-height: none; border-radius: 0; z-index: 850 !important; }
 .win > header { flex: none; display: grid; grid-template-columns: 76px 1fr 76px; align-items: center; min-height: 46px; padding: 0 8px; background: var(--head); border-bottom: var(--edge); cursor: grab; touch-action: none; user-select: none; }
 .win > header :is(h2, .name) { grid-column: 2; text-align: center; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .win > header div { display: flex; gap: 6px; justify-content: flex-end; }
 .win > header button { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--btn); line-height: 1; }
 .win > header button:hover { background: var(--go); color: #fff; }
-.body { overflow: auto; padding: 22px 24px 26px; overscroll-behavior: contain; }
+.body { flex: 1 1 auto; overflow: auto; padding: 22px 24px 26px; overscroll-behavior: contain; }
 .body > * + * { margin-top: 16px; }
 [data-look="classic"] .win, [data-look="classic"] .btn, [data-look="classic"] .win > header button { border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); border-radius: 0; }
 [data-look="classic"] .win { padding: 2px; }
@@ -76,6 +76,20 @@ canvas.wall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; 
 [data-look="classic"] .win > header div { gap: 2px; }
 [data-look="terminal"] .win > header :is(h2, .name) { text-align: left; grid-column: 1 / 3; color: var(--hot); }
 [data-look="terminal"] .win > header :is(h2, .name)::before { content: "── "; color: var(--line); }
+
+/* The edges and corners that resize a window */
+.edge { position: absolute; z-index: 2; touch-action: none; }
+.edge:is(.n, .s) { left: 0; right: 0; height: 5px; cursor: ns-resize; }
+.edge:is(.w, .e) { top: 0; bottom: 0; width: 5px; cursor: ew-resize; }
+.edge:is(.nw, .ne, .sw, .se) { width: 12px; height: 12px; }
+.edge:is(.nw, .se) { cursor: nwse-resize; }
+.edge:is(.ne, .sw) { cursor: nesw-resize; }
+.edge:is(.n, .nw, .ne) { top: 0; }
+.edge:is(.s, .sw, .se) { bottom: 0; }
+.edge:is(.w, .nw, .sw) { left: 0; }
+.edge:is(.e, .ne, .se) { right: 0; }
+.edge.se { width: 18px; height: 18px; }
+.win.max .edge { display: none; }
 
 /* Parts */
 .lead { font-size: 1.2em; line-height: 1.45; }
@@ -131,6 +145,7 @@ input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 28px; hei
 #w-terminal .body { background: #17181c; color: #e4e5e8; padding: 14px 16px; min-height: 250px; font-family: "Fantasque Sans Mono", monospace; font-size: 17px; }
 [data-look="terminal"] #w-terminal .body { background: transparent; }
 [data-look="terminal"][data-scheme="light"] #w-terminal .body { background: #17181c; }
+#w-terminal.sized .body { min-height: 0; }
 #w-terminal .body > * + * { margin-top: 0; }
 #out p { white-space: pre-wrap; overflow-wrap: break-word; }
 #out .cmd b, .ask b { color: #f0705f; font-weight: 400; }
@@ -182,7 +197,8 @@ html:not(.js) .win > header { cursor: auto; }
   .dock, [data-look] .dock { left: 12px; right: 12px; bottom: 14px; transform: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px 2px; padding: 12px 6px; background: rgb(18 20 27 / 66%); color: #fff; border: 1px solid rgb(255 255 255 / 14%); }
   .dock button, [data-look] .dock button { display: grid; grid-template-columns: 1fr; justify-items: center; justify-content: stretch; width: auto; padding: 6px 0; font-size: 12.5px; white-space: normal; text-align: center; }
   .dock .ic, [data-look] .dock .ic { width: 52px; height: 52px; }
-  .win, .win.max { inset: 38px 0 0 !important; width: 100% !important; max-height: none !important; border-radius: var(--r) var(--r) 0 0; border-width: 0; z-index: 850; }
+  .edge { display: none; }
+  .win, .win.max { inset: 38px 0 0 !important; width: 100% !important; height: auto !important; max-height: none !important; border-radius: var(--r) var(--r) 0 0; border-width: 0; z-index: 850; }
   .win > header { cursor: default; touch-action: auto; min-height: 52px; }
   .win > header .grow { display: none; }
   .win > header button { width: 40px; height: 40px; }
