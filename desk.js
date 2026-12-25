@@ -151,7 +151,7 @@
     sudo: () => say("You are not in the sudoers file. The gopher has been told."), rm: () => say("No. You should own what you buy, and this one is mine."),
     gopher: () => { say("    __\n   (o )>   standing upright,\n   /| |    watching you\n  (_|_|)~"); }, make: () => say("make: Nothing to be done for 'all'. Except version 1.0.")
   };
-  Object.assign(DO, { cat: () => DO.about(), man: a => { if (/^(permissions|symlinks|races)$/.test(a)) location.href = `guides/${a}/`; else if (a) say(`No manual entry for ${a}. Try: guides`); else open("guides"); }, guides: () => open("guides"), dir: () => DO.ls(), theme: DO.look, quit: DO.exit, git: () => DO.log(), releases: DO.log });
+  Object.assign(DO, { cat: () => DO.about(), man: a => { if (/^(permissions|symlinks|races)$/.test(a)) visit(`guides/${a}`); else if (a) say(`No manual entry for ${a}. Try: guides`); else open("guides"); }, guides: () => open("guides"), dir: () => DO.ls(), theme: DO.look, quit: DO.exit, git: () => DO.log(), releases: DO.log });
   function exec(line) {
     line = line.trim(); if (!line) return; past.push(line); at = past.length;
     const p = el("p", "cmd"); p.append(el("b", "", "~ $ "), line); out.append(p);
@@ -249,8 +249,51 @@
     location.href = `mailto:adamhainstock@tutamail.com?subject=${encodeURIComponent(v("m-subject"))}&body=${encodeURIComponent(v("m-text") + "\r\n\r\n- " + v("m-name"))}`;
   });
 
+  /* ---- Guides: read in their window. #guides/symlinks/security:ANCHOR is a page and a section of it. ---- */
+  const gwin = wins.guides, gbody = gwin.querySelector(".body"), kept = {}; let reading = "", wanted = "";
+  const guideAt = u => { const m = u.origin === location.origin && /\/guides\/([a-z]+)\/(?:([a-z-]+)\.html)?$/.exec(u.pathname); return m ? `guides/${m[1]}${m[2] ? "/" + m[2] : ""}${u.hash ? ":" + decodeURIComponent(u.hash.slice(1)) : ""}` : ""; };
+  const visit = place => { if (decodeURIComponent(location.hash.slice(1)) === place) fromHash(); else location.hash = place; };
+  function fitGuides(wide) {
+    gwin.style.setProperty("--w", wide ? "1080px" : "620px");
+    if (phone.matches || gwin.classList.contains("sized") || gwin.style.width) return;
+    gwin.style.left = Math.max(12, (innerWidth - gwin.offsetWidth) / 2) + "px"; gwin.style.top = "50px"; gwin.style.maxHeight = Math.max(260, innerHeight - 50 - 118) + "px";
+  }
+  function listGuides() {
+    wanted = ""; if (reading) kept[reading] = gbody.scrollTop;
+    reading = ""; gwin.classList.remove("reading"); $("g-read").hidden = true; $("g-list").hidden = false; $("t-guides").textContent = "Guides"; gbody.scrollTop = 0; fitGuides(false);
+  }
+  async function readGuide(path, anchor) {
+    const url = new URL(`guides/${path}${path.includes("/") ? ".html" : "/"}`, location.href); wanted = path;
+    if (reading !== path) {
+      let page;
+      try { const r = await fetch(url); if (!r.ok) throw new Error(r.status); page = new DOMParser().parseFromString(await r.text(), "text/html"); } catch { location.href = url; return; }
+      if (wanted !== path) return;
+      fitGuides(true);
+      if (reading) kept[reading] = gbody.scrollTop;
+      all("a[href]", page).forEach(a => { const u = new URL(a.getAttribute("href"), url); a.href = u; if (u.origin !== location.origin) { a.target = "_blank"; a.rel = "noopener"; } });
+      all("[id]", page).forEach(e => { e.dataset.at = e.id; e.removeAttribute("id"); });
+      const spread = el("div", "spread"), back = el("a", "", "\u2039 All"), tabs = page.querySelector(".tabs"), toc = page.querySelector(".toc"), more = page.querySelector("footer .row");
+      back.href = "#guides"; tabs.prepend(back); if (toc) { toc.open = gwin.offsetWidth > 860; spread.append(toc); } spread.append(page.querySelector("article"));
+      $("g-read").replaceChildren(tabs, spread, more); $("t-guides").textContent = page.querySelector(".name").textContent; reading = path;
+    }
+    $("g-list").hidden = true; $("g-read").hidden = false; gwin.classList.add("reading"); if (!gwin.style.getPropertyValue("--w").startsWith("1")) fitGuides(true);
+    const tabs = $("g-read").querySelector(".tabs"), now = tabs.querySelector("[aria-current]"); tabs.scrollLeft = now.offsetLeft - 60;
+    const mark = anchor && all("[data-at]", $("g-read")).find(e => e.dataset.at === anchor);
+    gbody.scrollTop = mark ? gbody.scrollTop + mark.getBoundingClientRect().top - gbody.getBoundingClientRect().top - tabs.offsetHeight - 18 : kept[path] || 0;
+    gbody.focus({ preventScroll: true });
+  }
+  gwin.addEventListener("click", e => {
+    const a = e.target.closest("a[href]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const place = guideAt(new URL(a.href)); if (place) { e.preventDefault(); visit(place); }
+  });
+
   /* ---- Start: a link such as #vermilion opens that window ---- */
-  const fromHash = () => { const id = names[location.hash.slice(1).replace(/^w-/, "")]; if (id) open(id, false); return !!id; };
+  function fromHash() {
+    const place = decodeURIComponent(location.hash.slice(1)), g = /^guides\/([a-z]+(?:\/[a-z-]+)?)(?::(.+))?$/.exec(place), id = g ? "guides" : names[place.replace(/^w-/, "")];
+    if (id) open(id, false);
+    if (g) readGuide(g[1], g[2]); else if (id === "guides") listGuides();
+    return !!id;
+  }
   addEventListener("hashchange", fromHash);
   if (!fromHash() && !phone.matches) { out.replaceChildren(); open("terminal", false); exec("ls"); say(); say("Click a name, or type help."); past.length = 0; at = 0; }
   else { out.replaceChildren(); say("Hello. Tap a command, or type one."); }

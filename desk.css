@@ -177,7 +177,7 @@ input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 28px; hei
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Guides */
-.guides h3 { margin: 0 0 6px; font-size: 1.12em; }
+#g-list h3 { margin: 0 0 6px; font-size: 1.12em; }
 .guides code { font-family: "Fantasque Sans Mono", monospace; font-size: 1em; }
 .guides section { padding-top: 16px; border-top: var(--edge); }
 .guides .parts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }

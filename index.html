@@ -15,7 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/FantasqueSansMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="desk.css?v=20261224g">
+<link rel="stylesheet" href="desk.css?v=20261224h">
+<link rel="stylesheet" href="guide.css?v=20261224h">
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -246,9 +247,12 @@
     </section>
     <section class="win" id="w-guides" style="--w:620px" aria-labelledby="t-guides">
       <header><h2 id="t-guides">Guides</h2><div><button type="button" class="grow" aria-label="Maximise Guides">&#9633;</button><button type="button" class="shut" aria-label="Close Guides">&times;</button></div></header>
-      <div class="body guides">
+      <div class="body guides" tabindex="-1">
+        <div id="g-list">
         <p>Three things that everybody who writes code for Linux meets sooner or later, each explained from the beginning.</p>
         <!-- guides -->
+        </div>
+        <div id="g-read" class="needs-js" hidden></div>
       </div>
     </section>
     <section class="win" id="w-contact" style="--w:560px" aria-labelledby="t-contact">
@@ -275,8 +279,8 @@
     </section>
   </main>
   <nav class="dock" aria-label="Programs"><button type="button" data-app="terminal"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#24262c"/><path d="M11 15l9 9-9 9" fill="none" stroke="#f0705f" stroke-width="4"/><path d="M25 34h12" stroke="#fff" stroke-width="4"/></svg></span>Terminal</button><button type="button" data-app="vermilion"><span class="ic"><img src="images/vermilion-icon.svg" alt="" width="46" height="46"></span>Vermilion</button><button type="button" data-app="weather"><span class="ic"><img src="images/weatherapp-logo.png" alt="" width="46" height="46" class="disc"></span>WeatherAPP</button><button type="button" data-app="pcmon"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#1f5f4a"/><path d="M9 38V26h6v12zM18 38V14h6v24zM27 38V21h6v17zM36 38V10h4v28z" fill="#9ff0c8"/></svg></span>pcmon</button><button type="button" data-app="tranes"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#5b4a8a"/><path d="M8 18h32v15H8z" fill="#e6e2f2"/><path d="M13 24h9v3h-9zM16 21h3v9h-3z" fill="#2b2440"/><circle cx="29" cy="28" r="2.6" fill="#cf3a24"/><circle cx="35" cy="25" r="2.6" fill="#cf3a24"/></svg></span>tranes</button><button type="button" data-app="gate"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#e8b13a"/><path d="M9 14h6v26H9z" fill="#3a2c10"/><path d="M13 22l28-9 1.6 5-28 9z" fill="#fff"/><path d="M21 19.500l5-1.600 1.600 5-5 1.600zM31 16.300l5-1.600 1.600 5-5 1.600z" fill="#cf3a24"/></svg></span>Gates</button><button type="button" data-app="guides"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#8a4a2b"/><path d="M24 15c-4-3-9-4-15-4v24c6 0 11 1 15 4 4-3 9-4 15-4V11c-6 0-11 1-15 4z" fill="#fff"/><path d="M24 15v24" stroke="#8a4a2b" stroke-width="2.500"/><path d="M13 18c3 0 5 .5 7 1.500M13 24c3 0 5 .5 7 1.500M35 18c-3 0-5 .5-7 1.500M35 24c-3 0-5 .5-7 1.500" fill="none" stroke="#c9a28e" stroke-width="2"/></svg></span>Guides</button><button type="button" data-app="contact"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#2a63b0"/><path d="M8 14h32v21H8z" fill="#fff"/><path d="M8 14l16 12 16-12" fill="none" stroke="#2a63b0" stroke-width="3"/></svg></span>Contact</button><button type="button" data-app="looks"><span class="ic"><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#6b6f78"/><path d="M8 15h32M8 24h32M8 33h32" stroke="#fff" stroke-width="3"/><circle cx="17" cy="15" r="5" fill="#f0705f"/><circle cx="31" cy="24" r="5" fill="#f0705f"/><circle cx="21" cy="33" r="5" fill="#f0705f"/></svg></span>Looks</button></nav>
-  <script src="sky.js?v=20261224g"></script>
-  <script src="desk.js?v=20261224g"></script>
+  <script src="sky.js?v=20261224h"></script>
+  <script src="desk.js?v=20261224h"></script>
 <!-- Default Statcounter code for Personal Website
 https://www.adamjeremy-sk.com -->
 <script>

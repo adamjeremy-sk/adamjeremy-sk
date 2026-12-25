@@ -1,6 +1,7 @@
-/* The guides: a window of the desktop that is as long as its text. desk.css has the looks. */
-/* Text scrolls under the bar here, so the bar lets nothing through. */
-.reading .bar { background: #0c0e14; }
+/* The guides' text, in their window on the desktop and on the pages of their own. desk.css has the looks. */
+
+/* A page of its own: a window that is as long as its text. */
+body.reading .bar { background: #0c0e14; }
 .bar a { color: #fff; padding: 4px 8px; }
 .page.win { position: relative; width: min(1140px, calc(100vw - 64px)); max-height: none; margin: 62px auto 70px; overflow: visible; }
 .page > header, .page > header .name { cursor: default; touch-action: auto; user-select: auto; }
@@ -15,12 +16,12 @@
 html:not(.js) .bar, html:not(.js) .page .tabs, html:not(.js) .page > header div { display: flex; }
 html:not(.js) #bar-look { display: none; }
 html:not(.js) .page.win { margin-top: 62px; }
-.page .tabs a { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 14px; border: 1px solid transparent; border-radius: var(--r3); color: var(--ink); text-decoration: none; }
-.page .tabs a:hover { text-decoration: underline; }
-.page .tabs a[aria-current] { background: var(--pill); border-color: var(--line); font-weight: 700; }
-[data-look="terminal"] .page .tabs a[aria-current] { color: #14151a; }
-[data-look="terminal"][data-scheme="light"] .page .tabs a[aria-current] { color: #fff; }
-[data-look="classic"] .page .tabs a { border: 2px solid; border-color: var(--hi) var(--lo) transparent var(--hi); border-radius: 3px 3px 0 0; }
+.tabs a { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 14px; border: 1px solid transparent; border-radius: var(--r3); color: var(--ink); text-decoration: none; }
+.tabs a:hover { text-decoration: underline; }
+.tabs a[aria-current] { background: var(--pill); border-color: var(--line); font-weight: 700; }
+[data-look="terminal"] .tabs a[aria-current] { color: #14151a; }
+[data-look="terminal"][data-scheme="light"] .tabs a[aria-current] { color: #fff; }
+[data-look="classic"] .tabs a { border: 2px solid; border-color: var(--hi) var(--lo) transparent var(--hi); border-radius: 3px 3px 0 0; }
 
 .page .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 44px; overflow: visible; padding: 34px 40px 40px; }
 .page .body > * + * { margin-top: 0; }
@@ -31,6 +32,23 @@ html:not(.js) .page.win { margin-top: 62px; }
 .toc ul { list-style: none; margin: 4px 0 0; padding: 0; }
 .toc li a { display: block; padding: 6px 0; color: var(--soft); text-decoration: none; }
 .toc li a:hover { color: var(--link); text-decoration: underline; }
+
+/* In the window on the desktop: the guide's pages as tabs that stay in sight, the sections beside the text. */
+#g-list > * + * { margin-top: 16px; }
+#g-read { container-type: inline-size; }
+#w-guides .body:focus { outline: none; }
+#w-guides.reading .body { padding-top: 0; }
+#w-guides .body > #g-read { margin-top: 0; }
+#g-read .tabs { position: sticky; top: 0; z-index: 1; margin: 0 -24px; }
+#g-read .spread { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 0 38px; padding: 26px 0 8px; }
+#g-read .spread:not(:has(.toc)) { grid-template-columns: minmax(0, 1fr); }
+#g-read .toc { top: 78px; max-height: calc(100vh - 300px); }
+#g-read article { max-width: 76ch; overflow-wrap: break-word; }
+#g-read .row { margin-top: 30px; padding-top: 18px; border-top: var(--edge); }
+@container (max-width: 780px) {
+  #g-read .spread { grid-template-columns: minmax(0, 1fr); }
+  #g-read .toc { position: static; max-height: none; margin-bottom: 26px; padding: 6px 14px; border: var(--edge); border-radius: var(--r2); background: var(--box); }
+}
 
 article > * + * { margin-top: 18px; }
 article h1 { font-size: clamp(27px, 3.4vw, 38px); line-height: 1.2; }
@@ -56,7 +74,7 @@ article .center { text-align: center; }
 article .right { text-align: right; }
 .page footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; padding: 18px 40px 26px; border-top: var(--edge); }
 
-.guides h2 { margin: 0 0 6px; font-size: 1.25em; }
+.guides section h2 { margin: 0 0 6px; font-size: 1.25em; }
 .guides section { margin-top: 22px; }
 
 @media (max-width: 1000px) {
@@ -64,6 +82,8 @@ article .right { text-align: right; }
   .toc { position: static; max-height: none; margin-bottom: 28px; padding: 6px 14px; border: var(--edge); border-radius: var(--r2); background: var(--box); }
 }
 @media (max-width: 760px) {
+  #g-read .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; }
+  #g-read .tabs a { flex: none; }
   .page.win { inset: auto !important; margin: 38px 0 0; z-index: 1; }
   .page > header a { width: 40px; height: 40px; }
   .page .tabs { margin: 0; }

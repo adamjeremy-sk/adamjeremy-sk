@@ -16,6 +16,7 @@
   window.dressGuide = () => {
     const button = document.getElementById("bar-look"), name = () => { button.textContent = "Look: " + LOOKS[look]; };
     name();
+    const shut = document.querySelector(".page .shut"); shut.hash = shut.dataset.place; // the same page in its window there
     button.addEventListener("click", () => { const k = Object.keys(LOOKS); look = k[(k.indexOf(look) + 1) % k.length]; keep.set("look", look); dress(); name(); });
     // On a small screen the window covers the sky, so nothing is drawn there.
     if (matchMedia("(min-width: 761px)").matches) Sky.start();

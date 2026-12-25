@@ -109,7 +109,7 @@ def page(at, title, about, name, tabs, contents, body, after):
     up = "../" * at.count("/")
     template = (ROOT / "tools" / "guide.html").read_text(encoding="utf-8")
     words = {"up": up, "url": SITE + at, "title": html.escape(title), "about": html.escape(about), "name": html.escape(name),
-             "tabs": tabs, "contents": contents, "body": body, "after": after}
+             "place": re.sub(r"(/|/index)?(\.html)?$", "", at), "tabs": tabs, "contents": contents, "body": body, "after": after}
     filled = re.sub(r"^ *\{\{(tabs|contents)\}\}\n", lambda m: words[m.group(1)] and m.group(0), template, flags=re.M)
     return re.sub(r"\{\{(\w+)\}\}", lambda m: words[m.group(1)].strip("\n"), filled)
 
