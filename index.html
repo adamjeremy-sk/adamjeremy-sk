@@ -65,7 +65,7 @@
         <div class="pane" role="tabpanel" id="v-p0" aria-labelledby="v-t0">
           <p class="lead">Vermilion is what happens when someone gets sufficiently annoyed with modern text-editor interfaces, knows exactly what they would rather use, and enjoys engineering enough to build the whole damn thing themselves.</p>
           <img class="shot" data-shot="editor" src="images/editor-dark.webp" width="902" height="615" alt="Vermilion Editor with three tabs and a C++ file open">
-          <div class="row"><a class="btn go" href="https://github.com/adamjeremy-sk/Vermilion-Editor/releases">Download 0.9.1</a><a class="btn" href="https://www.vermilioneditor.org/">vermilioneditor.org</a><a class="btn" href="https://github.com/adamjeremy-sk/Vermilion-Editor">Source code</a></div>
+          <div class="row"><a class="btn go" href="https://github.com/adamjeremy-sk/Vermilion-Editor/releases">Download 0.9.2</a><a class="btn" href="https://www.vermilioneditor.org/">vermilioneditor.org</a><a class="btn" href="https://github.com/adamjeremy-sk/Vermilion-Editor">Source code</a></div>
           <p>Vermilion is a small text and code editor for Linux with real menus, the way they used to be. There is no account, and it never reports on you.</p>
           <ul>
             <li>What it can do is in the menus, by name, with the shortcut beside it. F1 opens the manual.</li>
@@ -77,6 +77,14 @@
         </div>
         <div class="pane" role="tabpanel" id="v-p1" aria-labelledby="v-t1">
           <img class="shot" data-shot="compare" src="images/compare-dark.webp" width="1082" height="615" alt="The Compare window, with the differences between two versions coloured">
+          <h3>New in 0.9.2</h3>
+          <ul>
+            <li>47 more bugs are fixed, found by a second round of those tests.</li>
+            <li>Find, the highlighting and Replace share one search, so they always agree.</li>
+            <li>Tools, Statistics counts words, characters and lines, and the status bar can show a word count.</li>
+            <li>Ctrl+Space completes a word from your open documents.</li>
+            <li>Debian, Fedora, RHEL and openSUSE get new versions with their other updates.</li>
+          </ul>
           <h3>New in 0.9.1</h3>
           <ul>
             <li>56 bugs are fixed, found by a round of tests that tried to break 0.9.0.</li>
@@ -96,12 +104,10 @@
           </ul>
         </div>
         <div class="pane" role="tabpanel" id="v-p2" aria-labelledby="v-t2">
-          <p>Version 0.9.1 has almost everything that 1.0.0 needs. This is what remains:</p>
+          <p>Version 0.9.2 has almost everything that 1.0.0 needs. This is what remains:</p>
           <ul>
-            <li>A word count</li>
-            <li>Words completed as you type</li>
             <li>Replace All in every open tab</li>
-            <li>Automatic updates on Debian, Fedora, RHEL and openSUSE, and packages for Arch Linux and NixOS</li>
+            <li>Packages for Arch Linux and NixOS</li>
             <li>Native speakers who read the translations, which <a href="https://www.vermilioneditor.org/contributing.html">could be you</a></li>
           </ul>
           <p>After that comes a beta that only receives fixes, and then 1.0.0. Files that you can lock with a password come later. <a href="https://www.vermilioneditor.org/roadmap.html">The whole roadmap</a>.</p>
@@ -111,7 +117,7 @@
           <div class="scroll">        <table class="compare">
 <thead><tr><td></td><th scope="col" class="ours">Vermilion</th><th scope="col">GNOME Text Editor</th><th scope="col">Mousepad</th><th scope="col">KWrite</th><th scope="col">gedit</th></tr></thead>
 <tbody>
-<tr><th scope="row">Latest release</th><td class="ours">0.9.1 (2026-12-25)</td><td>51.0 (2026-09-14)</td><td>0.7.1 (2026-12-22)</td><td>26.12.0 (2026-12-10)</td><td>51.1 (2026-11-23)</td></tr>
+<tr><th scope="row">Latest release</th><td class="ours">0.9.2 (2026-12-26)</td><td>51.0 (2026-09-14)</td><td>0.7.1 (2026-12-22)</td><td>26.12.0 (2026-12-10)</td><td>51.1 (2026-11-23)</td></tr>
 <tr><th scope="row">Stage</th><td class="ours">Beta</td><td>Stable</td><td>Stable</td><td>Stable</td><td>Stable</td></tr>
 <tr><th scope="row">Homepage</th><td class="ours"><a href="https://www.vermilioneditor.org/">vermilioneditor.org</a></td><td><a href="https://apps.gnome.org/TextEditor/">apps.gnome.org</a></td><td><a href="https://docs.xfce.org/apps/mousepad/start">docs.xfce.org</a></td><td><a href="https://apps.kde.org/kwrite/">apps.kde.org</a></td><td><a href="https://gedit-text-editor.org/">gedit-text-editor.org</a></td></tr>
 <tr><th scope="row">Project page</th><td class="ours"><a href="https://github.com/adamjeremy-sk/Vermilion-Editor">GitHub</a></td><td><a href="https://gitlab.gnome.org/GNOME/gnome-text-editor">GNOME GitLab</a></td><td><a href="https://gitlab.xfce.org/apps/mousepad">Xfce GitLab</a></td><td><a href="https://invent.kde.org/utilities/kate">KDE Invent</a></td><td><a href="https://gitlab.gnome.org/World/gedit/gedit">GNOME GitLab</a></td></tr>
@@ -135,8 +141,8 @@
 <tr><th scope="row">Typewriter mode</th><td class="ours">Optional</td><td class="none">—</td><td class="none">—</td><td>Optional</td><td class="none">—</td></tr>
 <tr><th scope="row">Snippets</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td class="none">—</td><td class="none">—</td></tr>
 <tr><th scope="row"><code>.editorconfig</code></th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td class="none">—</td></tr>
-<tr><th scope="row">Word completion</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row">Word count</th><td class="ours none">—</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Word completion</th><td class="ours">Yes</td><td class="none">—</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Word count</th><td class="ours">Yes</td><td>Yes</td><td class="none">—</td><td>Yes</td><td>Yes</td></tr>
 <tr><th scope="row">Protected files</th><td class="ours none">—</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr><th scope="row">Replace across tabs</th><td class="ours none">—</td><td class="none">—</td><td>Yes</td><td class="none">—</td><td class="none">—</td></tr>
 <tr><th scope="row">File browser</th><td class="ours none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td>Yes</td></tr>
@@ -152,11 +158,11 @@
         </div>
         <div class="pane" role="tabpanel" id="v-p4" aria-labelledby="v-t4">
           <table><tbody>
-            <tr><th scope="row">Version</th><td>0.9.1, December 25, 2026, beta</td></tr>
-            <tr><th scope="row">Install</th><td>PPA for Ubuntu 24.04, 26.04 and 26.10, packages for Debian 13, Fedora, RHEL 10 and openSUSE Leap, or a .tar.gz with an installer</td></tr>
+            <tr><th scope="row">Version</th><td>0.9.2, December 26, 2026, beta</td></tr>
+            <tr><th scope="row">Install</th><td>PPA for Ubuntu 24.04, 26.04 and 26.10, repositories for Debian 13, Fedora, RHEL 10 and openSUSE, or a .tar.gz with an installer</td></tr>
             <tr><th scope="row">Checking</th><td>Signed checksums and GitHub attestations</td></tr>
-            <tr><th scope="row">Code</th><td>About 52,000 lines of C++17, without the tests</td></tr>
-            <tr><th scope="row">Tests</th><td>3,204</td></tr>
+            <tr><th scope="row">Code</th><td>About 55,000 lines of C++17, without the tests</td></tr>
+            <tr><th scope="row">Tests</th><td>3,305</td></tr>
             <tr><th scope="row">Platform</th><td>Linux, under Wayland or X11</td></tr>
             <tr><th scope="row">Languages</th><td>English and six others, with the manual in English</td></tr>
             <tr><th scope="row">Licence</th><td>GPL-3.0-or-later</td></tr>
