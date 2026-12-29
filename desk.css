@@ -59,7 +59,7 @@ canvas.wall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; 
 /* Windows */
 .win { position: fixed; z-index: 10; display: flex; flex-direction: column; width: min(var(--w, 640px), calc(100vw - 24px)); max-height: calc(100vh - 168px); background: var(--sheet); border: var(--edge); border-radius: var(--r); box-shadow: 0 18px 50px rgb(0 0 0 / 48%); overflow: hidden; }
 .win:not(.front) { box-shadow: 0 8px 24px rgb(0 0 0 / 34%); }
-.win.max { inset: 38px 0 0 !important; width: 100% !important; height: auto !important; max-height: none; border-radius: 0; z-index: 850 !important; }
+.win.max { inset: 38px 0 0 !important; width: 100% !important; height: auto !important; max-height: none !important; border-radius: 0; z-index: 850 !important; }
 .win > header { flex: none; display: grid; grid-template-columns: 76px 1fr 76px; align-items: center; min-height: 46px; padding: 0 8px; background: var(--head); border-bottom: var(--edge); cursor: grab; touch-action: none; user-select: none; }
 .win > header :is(h2, .name) { grid-column: 2; text-align: center; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .win > header div { display: flex; gap: 6px; justify-content: flex-end; }
@@ -90,6 +90,12 @@ canvas.wall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; 
 .edge:is(.e, .ne, .se) { right: 0; }
 .edge.se { width: 18px; height: 18px; }
 .win.max .edge { display: none; }
+
+/* The film: upright on a phone, wide elsewhere (desk.js). */
+#w-film .body { padding: 0; background: #000; overflow: hidden; display: grid; place-items: center; }
+#w-film iframe { display: block; border: 0; width: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; }
+#w-film iframe.upright { width: auto; height: calc(100vh - 90px); height: calc(100dvh - 90px); aspect-ratio: 9 / 16; }
+#w-film:is(.max, .sized) iframe { height: 100%; aspect-ratio: auto; }
 
 /* Parts */
 .lead { font-size: 1.2em; line-height: 1.45; }

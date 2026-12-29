@@ -7,7 +7,7 @@
 
   /* ---- Windows ---- */
   const wins = Object.fromEntries(all(".win").map(w => [w.id.slice(2), w])), placed = {}, onopen = {}, onclose = {};
-  const spots = { terminal: [0.03, 0.31], vermilion: [0.2, 0.09], weather: [0.3, 0.13], pcmon: [0.58, 0.1], tranes: [0.36, 0.16], gate: [0.42, 0.12], guides: [0.32, 0.1], contact: [0.34, 0.12], looks: [0.4, 0.2] };
+  const spots = { terminal: [0.03, 0.31], vermilion: [0.2, 0.09], film: [0.14, 0.07], weather: [0.3, 0.13], pcmon: [0.58, 0.1], tranes: [0.36, 0.16], gate: [0.42, 0.12], guides: [0.32, 0.1], contact: [0.34, 0.12], looks: [0.4, 0.2] };
   let z = 20;
   const isOpen = id => !wins[id].hidden, openOnes = () => Object.keys(wins).filter(isOpen);
   function front(id) {
@@ -125,6 +125,16 @@
   const gaze = on => { document.body.classList.toggle("gazing", on); Sky.lift(on); };
   onopen.weather = () => gaze(phone.matches); onclose.weather = () => { gaze(false); stopDay(); };
 
+  /* ---- The film ---- */
+  /* YouTube is asked only when somebody opens the window, and closing it takes the player away. */
+  onopen.film = () => {
+    const f = document.createElement("iframe"); f.src = `https://www.youtube-nocookie.com/embed/${phone.matches ? "wYw_APYOnIU" : "461ak3D5yQ8"}?autoplay=1&playsinline=1&rel=0`;
+    f.title = "Vermilion Editor, the film"; f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin"; f.classList.toggle("upright", phone.matches);
+    wins.film.querySelector(".body").replaceChildren(f);
+  };
+  onclose.film = () => wins.film.querySelector(".body").replaceChildren();
+  all("[data-film]").forEach(a => a.addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open("film"); }));
+
   /* ---- Terminal ---- */
   const out = $("out"), cmd = $("cmd"), past = []; let at = 0;
   const names = { vermilion: "vermilion", "vermilion-editor": "vermilion", weatherapp: "weather", weather: "weather", "weatherapp-libre": "weather", pcmon: "pcmon", tranes: "tranes", "gate-protocol": "gate", gate: "gate", gates: "gate", guides: "guides", contact: "contact", looks: "looks", settings: "looks", terminal: "terminal" };
@@ -132,13 +142,13 @@
   const say = (t = "") => out.append(el("p", "", t || "\u00a0"));
   function link(text, run, about) { const d = el("div", "in"), b = el("button", "as-link", text); b.type = "button"; b.addEventListener("click", () => run.startsWith("https:") ? go(run) : exec(run)); d.append(b, el("span", "", about)); out.append(d); }
   function go(url) { const a = el("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); }
-  const PROJECTS = [["vermilion", "0.9.1   text and code editor for Linux"], ["weatherapp", "1.0.0   weather and natural light for Android"], ["pcmon", "a PC in one small window"], ["tranes", "an NES emulator, in planning"], ["gate-protocol", "how it all gets built"], ["guides", "permissions, symbolic links and race conditions"]];
+  const PROJECTS = [["vermilion", "0.10.0   text and code editor for Linux"], ["weatherapp", "1.0.0   weather and natural light for Android"], ["pcmon", "a PC in one small window"], ["tranes", "an NES emulator, in planning"], ["gate-protocol", "how it all gets built"], ["guides", "permissions, symbolic links and race conditions"]];
   const DO = {
     help: () => [["ls", "list the projects"], ["open vermilion", "open one of them"], ["about", "who is this"], ["log", "the latest releases"], ["look classic", "gtk, classic or terminal"], ["light", "or dark, or system"], ["sky 17:00", "move the Sun, or: sky now"], ["day", "a whole day in 24 seconds"], ["play", "jump the bales"], ["man symlinks", "read a guide, or: man permissions, man races"], ["contact", "write to me"], ["clear", "start over"]].forEach(([c, d]) => link(c, c, d)),
     ls: () => PROJECTS.forEach(([n, d]) => link(n, "open " + n, d)),
     open: a => { const id = names[a]; if (!id) return say(a ? `There is no program called ${a}. Try: ls` : "Open what? Try: ls"); open(id); },
     about: () => say("Adam Jeremy, Saskatchewan.\nI write open source software. You should own what you buy.\nSlava Ukraini."),
-    log: () => [["Dec 29", "WeatherAPP Libre 1.0.0, faster charts and the end of the beta"], ["Dec 28", "WeatherAPP Libre 0.11.0, a globe, charts and seven languages"], ["Dec 25", "Vermilion Editor 0.9.1, 56 bugs fixed"], ["Dec 24", "Vermilion Editor 0.9.0, a new look, printing and six languages"], ["Dec 23", "WeatherAPP Libre 0.10.1"], ["Dec 20", "Vermilion Editor 0.1.8, spell checking, beta"], ["Dec 16", "tranes, the plan"]].forEach(([d, t]) => say(`${d}  ${t}`)),
+    log: () => [["Dec 29", "Vermilion Editor 0.10.0, a text engine of its own"], ["Dec 29", "WeatherAPP Libre 1.0.0, faster charts and the end of the beta"], ["Dec 28", "WeatherAPP Libre 0.11.0, a globe, charts and seven languages"], ["Dec 26", "Vermilion Editor 0.9.2, word count and word completion"], ["Dec 25", "Vermilion Editor 0.9.1, 56 bugs fixed"], ["Dec 24", "Vermilion Editor 0.9.0, a new look, printing and six languages"], ["Dec 23", "WeatherAPP Libre 0.10.1"], ["Dec 20", "Vermilion Editor 0.1.8, spell checking, beta"], ["Dec 16", "tranes, the plan"]].forEach(([d, t]) => say(`${d}  ${t}`)),
     look: a => LOOKS[a] ? (setLook(a), say(`Look: ${LOOKS[a]}.`)) : say("Choose gtk, classic or terminal."),
     light: () => { setMode("light"); say("Light."); }, dark: () => { setMode("dark"); say("Dark."); }, system: () => { setMode("system"); say("Like your system."); },
     sky: a => { const m = /^(\d{1,2})(?::(\d\d))?$/.exec(a); if (a === "now") { stopDay(); Sky.now(); } else if (m && +m[1] < 24 && +(m[2] || 0) < 60) { stopDay(); Sky.set(+m[1] * 60 + +(m[2] || 0)); } else return say("Give a time, such as: sky 17:00, or: sky now"); const s = Sky.state(); say(`${hhmm(s.minute)}, ${s.phase}.`); if (phone.matches) shut("terminal"); },
